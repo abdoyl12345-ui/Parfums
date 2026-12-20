@@ -9,9 +9,6 @@
 <meta property="og:title" content="نفحات | اكتشف عطرك">
 <meta property="og:description" content="اكتشف العطور التي تناسب شخصيتك ومناسباتك وميزانيتك.">
 <meta name="theme-color" content="#14100c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2314100c%22/><path d=%22M20 48V20l12 14 12-14v28%22 fill=%22none%22 stroke=%22%23d4a95a%22 stroke-width=%225%22 stroke-linejoin=%22round%22/></svg>">
 <style>
 /* التخطيط: شريط تنقل ثابت، شريط عملة، هيرو، كتالوج، مقارنة، مفضلة، عن الموقع، تذييل */
@@ -45,6 +42,11 @@ section.blk{padding:44px 0 8px}
 </style>
 </head>
 <body>
+<noscript>
+  <div style="margin:16px;padding:14px;border:1px solid #6a4f2a;border-radius:10px;background:#1d1711;color:#f3ebdd;text-align:center">
+    يلزم تفعيل JavaScript لعرض العطور وفلترتها واستخدام المقارنة.
+  </div>
+</noscript>
 
 <style>
 header.site{position:sticky;top:0;z-index:30;background:rgba(20,16,12,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -192,7 +194,7 @@ header.site{position:sticky;top:0;z-index:30;background:rgba(20,16,12,.95);backd
         <button id="resetBtn" class="btn sm" type="button">إعادة ضبط الفلاتر</button>
       </div>
     </div>
-    <div id="grid" class="grid" aria-live="polite"></div>
+    <div id="grid" class="grid" aria-live="polite"><div class="empty"><h3>جارٍ تحميل العطور…</h3></div></div>
   </div>
 </section>
 
@@ -2092,21 +2094,24 @@ footer.site{background:rgba(17,13,9,.72)}
   `;
   document.head.appendChild(style);
 
-  const observer = new IntersectionObserver(entries => {
+  const supportsObserver = 'IntersectionObserver' in window;
+  const observer = supportsObserver ? new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) entry.target.classList.add('visible');
     });
-  }, {threshold:.08, rootMargin:'0px 0px -40px'});
+  }, {threshold:.08, rootMargin:'0px 0px -40px'}) : null;
 
   function observePolish(){
     document.querySelectorAll('.blk,.qres').forEach((el, i) => {
       if (!el.classList.contains('polish-reveal')) el.classList.add('polish-reveal');
-      observer.observe(el);
+      if (observer) observer.observe(el);
+      else el.classList.add('visible');
     });
     document.querySelectorAll('.card').forEach((el, i) => {
       if (!el.classList.contains('polish-reveal')) el.classList.add('polish-reveal');
       el.style.setProperty('--reveal-delay', `${Math.min(i % 4, 3) * 45}ms`);
-      observer.observe(el);
+      if (observer) observer.observe(el);
+      else el.classList.add('visible');
     });
   }
   observePolish();
@@ -2117,14 +2122,20 @@ footer.site{background:rgba(17,13,9,.72)}
     if (el) gridObserver.observe(el, {childList:true,subtree:true});
   }
 
-  const sectionObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
-    if (!visible) return;
-    document.querySelectorAll('.links a').forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${visible.target.id}`);
-    });
-  }, {threshold:[.2,.45,.65], rootMargin:'-15% 0px -60% 0px'});
-  document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
+  if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+      if (!visible) return;
+      document.querySelectorAll('.links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${visible.target.id}`);
+      });
+    }, {threshold:[.2,.45,.65], rootMargin:'-15% 0px -60% 0px'});
+    document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
+  }
+
+  window.setTimeout(() => {
+    document.querySelectorAll('.polish-reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+  }, 1800);
 })();
 </script>
 </body>
