@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل العطور العربي</title>
+<meta name="claude:search" content="موقع عربي من اليمين إلى اليسار لدليل العطور ومقارنتها. صفحة رئيسية وقسم كتالوج مع بحث وفلاتر حسب الفصل والمناسبة والاتجاه العطري والعمر والسعر، وأسعار بعملات الدول العربية، ومقارنة عطرين، ومفضلة، ونافذة تفاصيل بهرم المكونات. تصميم داكن دافئ بلمسات ذهبية. يشبه موقع كتالوج عطور.">
+<meta name="theme-color" content="#14100c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* التخطيط: شريط تنقل ثابت، شريط عملة، هيرو، كتالوج، مقارنة، مفضلة، عن الموقع، تذييل */
+:root{
+  --bg:#14100c; --panel:#1d1711; --panel2:#251d15; --line:#3a2e22;
+  --text:#f3ebdd; --muted:#a89880; --gold:#d4a95a; --gold2:#f0cf8a;
+  --ok:#7fb77e; --warn:#e0a458; --bad:#d9705f;
+  --font-d:'Reem Kufi','Tajawal',sans-serif; --font-b:'Tajawal',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-b);line-height:1.7}
+h1,h2,h3{font-family:var(--font-d);margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;transition:border-color .15s,background .15s;text-decoration:none;color:var(--text);display:inline-block}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#a8803a);color:#1a1209;border-color:transparent;font-weight:700}
+.btn.gold:hover{filter:brightness(1.08)}
+.btn.sm{padding:4px 10px;font-size:.85rem}
+.fld{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+section.blk{padding:44px 0 8px}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sh h2{font-size:1.7rem;color:var(--gold2)}
+.sh p{margin:0;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header.site{position:sticky;top:0;z-index:30;background:rgba(20,16,12,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
+.brand svg{width:32px;height:32px}
+.brand b{font-family:var(--font-d);font-size:1.3rem;color:var(--gold2);font-weight:700}
+.links{display:flex;gap:4px;overflow-x:auto}
+.links a{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;font-size:.95rem}
+.links a:hover{background:var(--panel2);color:var(--gold2)}
+.bar2{border-top:1px solid var(--line);background:var(--panel)}
+.bar2 .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:6px 0;font-size:.82rem;color:var(--muted)}
+.cur{display:flex;align-items:center;gap:6px}
+.cur select{max-width:180px;padding:4px 8px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);font-size:.8rem;white-space:nowrap}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.badge.live{color:var(--ok);border-color:#3f5f3e}.badge.live i{background:var(--ok)}
+.badge.cached{color:var(--warn);border-color:#6a4f2a}.badge.cached i{background:var(--warn)}
+.badge.fallback{color:var(--bad);border-color:#6a3a32}.badge.fallback i{background:var(--bad)}
+.bar2 .note{margin-inline-start:auto}
+@media (max-width:760px){.nav{flex-wrap:wrap;gap:6px}.links{order:3;width:100%}.bar2 .note{margin-inline-start:0;width:100%}}
+</style>
+<header class="site">
+  <div class="wrap">
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#top" aria-label="دليل العطور">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f0cf8a"/><stop offset="1" stop-color="#a8803a"/></linearGradient></defs><rect x="15" y="3" width="10" height="6" rx="2" fill="url(#lg)"/><rect x="17" y="9" width="6" height="4" fill="#a8803a"/><rect x="8" y="13" width="24" height="24" rx="7" fill="none" stroke="url(#lg)" stroke-width="2.5"/><path d="M13 27c4-5 10 3 14-2v8H13z" fill="url(#lg)" opacity=".7"/></svg>
+        <b>دليل العطور</b>
+      </a>
+      <div class="links">
+        <a href="#top">الرئيسية</a><a href="#catalog">العطور</a><a href="#quiz">حلّل شخصيتك</a><a href="#compare">المقارنة</a><a href="#favorites">المفضلة</a><a href="#about">عن الموقع</a>
+      </div>
+    </nav>
+  </div>
+  <div class="bar2"><div class="wrap in" role="status" aria-live="polite">
+    <label class="cur" for="currency"><span>العملة</span><select id="currency" class="fld"></select></label>
+    <span id="rateBadge" class="badge"><i></i><span id="rateText">جارٍ التحميل…</span></span>
+    <button id="refreshRates" class="btn sm" type="button">تحديث الأسعار الآن</button>
+    <span class="note">الأسعار تقريبية وللاسترشاد فقط.</span>
+  </div></div>
+</header>
+
+<style>
+.hero{padding:56px 0 30px;background:radial-gradient(ellipse at 20% 0%,rgba(212,169,90,.16),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(168,128,58,.12),transparent 55%)}
+.hero .g{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;color:var(--text)}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{color:var(--muted);font-size:1.08rem;max-width:52ch;margin:14px 0 20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hero .cta .btn{padding:10px 20px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quick span{color:var(--muted);font-size:.88rem}
+.quick button{border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stats b{display:block;font-family:var(--font-d);font-size:1.9rem;color:var(--gold2)}
+.stats small{color:var(--muted)}
+.hero .showcase{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.hero .showcase svg{height:130px;width:auto}
+@media (max-width:820px){.hero .g{grid-template-columns:1fr}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap g">
+    <div>
+      <h1>اعثر على <em>عطرك</em> المناسب بسعر بعملتك</h1>
+      <p class="lead">تصفّح عطوراً مختارة، وصفِّها حسب الفصل والمناسبة والاتجاه العطري والعمر، وقارن بين عطرين، وشاهد الأسعار بعملة بلدك.</p>
+      <div class="cta"><a class="btn gold" href="#catalog">استعرض العطور</a><a class="btn" href="#quiz">حلّل شخصيتك</a><a class="btn" href="#compare">قارن عطرين</a></div>
+      <div class="quick"><span>ابدأ باتجاه عطري:</span><span id="quickChips"></span></div>
+    </div>
+    <div>
+      <div class="stats"><div><b id="stPerf">0</b><small>عطراً في الدليل</small></div><div><b id="stCur">22</b><small>عملة مدعومة</small></div><div><b id="stFam">6</b><small>اتجاهات عطرية</small></div></div>
+      <div class="showcase" id="showcase" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;display:grid;gap:12px}
+.filters .line1{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters .search{flex:1 1 240px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fgrid label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.fgrid select{width:100%}
+.price{display:grid;gap:6px}
+.price .rng{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price input[type=range]{width:100%;accent-color:var(--gold)}
+.price .lbl{font-size:.9rem;color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{color:var(--muted);font-size:.9rem;margin-inline-end:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .art{height:150px;display:grid;place-items:center;position:relative}
+.card .art svg{height:120px;width:auto}
+.card .art img{height:130px;width:auto;max-width:88%;object-fit:contain;border-radius:8px}
+.card .fav{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:1.05rem;padding:0}
+.card .fav[aria-pressed=true]{color:var(--gold2);border-color:var(--gold)}
+.card .src{position:absolute;top:10px;inset-inline-end:8px}
+.src span{font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.45)}
+.src .demo{color:var(--warn)}.src .comm{color:var(--ok)}
+.card .body{padding:12px 14px 14px;display:grid;gap:6px;flex:1;align-content:start}
+.card h3{font-size:1.05rem;line-height:1.4}
+.card .brand2{color:var(--muted);font-size:.88rem}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:.74rem;padding:1px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.tag.gold{color:var(--gold2);border-color:#6a4f2a}
+.price2{color:var(--gold2);font-weight:700;font-size:1.02rem}
+.price2 small{display:block;color:var(--muted);font-weight:400;font-size:.74rem}
+.score{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.score .tr{flex:1;height:7px;border-radius:7px;background:var(--panel2);overflow:hidden}
+.score .tr i{display:block;height:100%;background:linear-gradient(90deg,#a8803a,var(--gold2))}
+.score b{color:var(--text);font-weight:700}
+.card .acts{display:flex;gap:8px;margin-top:4px}
+.card .acts .btn{flex:1;text-align:center}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:40px 16px;text-align:center;color:var(--muted);display:grid;gap:10px;justify-items:center}
+.empty h3{color:var(--text)}
+</style>
+<section class="blk" id="catalog">
+  <div class="wrap">
+    <div class="sh"><h2>العطور</h2><p>ابحث وصفِّ حتى تجد ما يناسبك.</p></div>
+    <div class="filters" aria-label="البحث والفلاتر">
+      <div class="line1">
+        <input id="q" class="fld search" type="search" placeholder="ابحث بالاسم أو الماركة…" aria-label="بحث">
+        <label class="chips"><input id="favOnly" type="checkbox"> المفضلة فقط</label>
+      </div>
+      <div class="fgrid">
+        <label>الفصل<select id="fSeason" class="fld"></select></label>
+        <label>الجو / المناسبة<select id="fOccasion" class="fld"></select></label>
+        <label>الاتجاه العطري<select id="fFamily" class="fld"></select></label>
+        <label>الفئة العمرية<select id="fAge" class="fld"></select></label>
+        <label>الفئة<select id="fGender" class="fld"></select></label>
+        <label>مستوى السعر<select id="fTier" class="fld"></select></label>
+      </div>
+      <div class="price">
+        <div class="lbl" id="priceLbl"></div>
+        <div class="rng">
+          <input id="pMin" type="range" min="0" max="400" step="5" value="0" aria-label="أدنى سعر">
+          <input id="pMax" type="range" min="0" max="400" step="5" value="400" aria-label="أعلى سعر">
+        </div>
+      </div>
+      <div class="chips">
+        <span class="count" id="count"></span>
+        <button id="addBtn" class="btn gold sm" type="button">إضافة عطر يدوياً</button>
+        <button id="resetBtn" class="btn sm" type="button">إعادة ضبط الفلاتر</button>
+      </div>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.quiz{display:grid;gap:14px}
+.qq{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px 14px;margin:0;min-width:0}
+.qq legend{font-family:var(--font-d);color:var(--gold2);padding:0 8px;font-size:1.05rem}
+.opts{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:block;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel2);cursor:pointer;transition:border-color .15s}
+.opt span:hover{border-color:var(--gold)}
+.opt input:checked+span{background:linear-gradient(135deg,var(--gold),#a8803a);color:#1a1209;font-weight:700;border-color:transparent}
+.opt input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
+.prof{background:radial-gradient(ellipse at 0% 0%,rgba(212,169,90,.18),transparent 60%),var(--panel);border:1px solid var(--gold);border-radius:16px;padding:16px;margin-top:18px;display:grid;gap:8px}
+.prof h3{font-size:1.35rem;color:var(--gold2)}
+.prof p{margin:0;color:var(--muted)}
+.qlist{display:grid;gap:12px;margin-top:12px}
+.qres{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.qres .qa{display:grid;place-items:center;border-radius:12px;background:var(--panel2)}
+.qres .qa svg,.qres .qa img{height:110px;width:auto;max-width:100%;object-fit:contain}
+.qres h3{font-size:1.1rem}
+.qres ul{margin:4px 0;padding-inline-start:18px;color:var(--muted);font-size:.88rem}
+.match{display:flex;align-items:center;gap:8px;font-size:.88rem}
+.match .tr{flex:1;height:8px;border-radius:8px;background:var(--panel2);overflow:hidden}
+.match .tr i{display:block;height:100%;background:linear-gradient(90deg,#a8803a,var(--gold2))}
+.match b{color:var(--gold2)}
+.qres .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+@media (max-width:520px){.qres{grid-template-columns:1fr}}
+</style>
+<section class="blk" id="quiz">
+  <div class="wrap">
+    <div class="sh"><h2>حلّل شخصيتك</h2><p>أجب عن 8 أسئلة قصيرة ونرشّح لك أنسب العطور.</p></div>
+    <form id="quizForm" class="quiz"></form>
+    <div id="quizOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.cmp{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.cmp .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cmp .pick select{width:100%}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;min-width:420px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:.92rem}
+.tbl th{color:var(--muted);font-weight:500;width:26%}
+.tbl td.win{color:var(--gold2);font-weight:700}
+.favs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.about div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.about h3{font-size:1.1rem;color:var(--gold2);margin-bottom:6px}
+.about p{margin:0;color:var(--muted);font-size:.93rem}
+footer.site{margin-top:50px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.85rem}
+footer.site .in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer.site a{text-decoration:none}
+</style>
+<section class="blk" id="compare">
+  <div class="wrap">
+    <div class="sh"><h2>مقارنة عطرين</h2><p>اختر عطرين أو اضغط «قارن» على أي بطاقة.</p></div>
+    <div class="cmp">
+      <div class="pick">
+        <select id="cmpA" class="fld" aria-label="العطر الأول"></select>
+        <select id="cmpB" class="fld" aria-label="العطر الثاني"></select>
+      </div>
+      <div class="tbl" id="cmpOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="favorites">
+  <div class="wrap">
+    <div class="sh"><h2>مفضلتي</h2><p>تُحفظ على هذا المتصفح.</p></div>
+    <div class="favs" id="favList"></div>
+  </div>
+</section>
+
+<section class="blk" id="about">
+  <div class="wrap">
+    <div class="sh"><h2>عن الموقع</h2></div>
+    <div class="about">
+      <div><h3>أسعار بعملتك</h3><p>الأسعار مخزّنة بالدولار وتتحول إلى 22 عملة عربية وفق أسعار صرف تُجلب تلقائياً، وتحفظ نسخة منها لتقليل الطلبات.</p></div>
+      <div><h3>بيانات وتقييمات</h3><p>كل عطر يحمل شارة توضح أن بياناته تجريبية أو أنها تقييم مجتمع. الأسعار تقديرية وقد تختلف من متجر لآخر.</p></div>
+      <div><h3>عروض المتاجر</h3><p>زر «تحقق من العروض» في صفحة العطر يعرض عروض المتاجر الشريكة وروابط بحث حسب دولتك.</p></div>
+      <div><h3>أضف عطرك</h3><p>أضف عطراً يدوياً من قسم العطور ويُحفظ على جهازك فقط.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site"><div class="wrap in"><span>دليل العطور العربي · بيانات تجريبية تقريبية، آخر تحديث للبيانات: <span id="dataDate"></span></span><a href="#top">العودة للأعلى ↑</a></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 12px}
+.ov.on{display:flex}
+.modal{background:var(--panel);border:1px solid var(--gold);border-radius:18px;width:100%;max-width:640px;padding:18px;position:relative;margin:auto}
+.modal .x{position:absolute;top:10px;inset-inline-start:10px;width:34px;height:34px;border-radius:50%;padding:0;background:var(--panel2);border:1px solid var(--line)}
+.mhead{display:flex;gap:14px;align-items:center;margin:6px 0 14px;padding-inline-start:30px}
+.mhead svg{height:96px;width:auto;flex:none}
+.mhead img{height:96px;width:auto;max-width:120px;object-fit:contain;border-radius:8px;flex:none}
+.mhead h2{font-size:1.35rem;color:var(--gold2);line-height:1.4}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:120px 1fr 36px;align-items:center;gap:10px;font-size:.9rem}
+.bar .tr{height:9px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,#a8803a,var(--gold2));border-radius:9px}
+.pyr{display:grid;gap:6px;margin:12px 0}
+.pyr div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel2)}
+.pyr div:nth-child(1){width:70%;margin-inline:auto;text-align:center}
+.pyr div:nth-child(2){width:85%;margin-inline:auto;text-align:center}
+.pyr b{display:block;color:var(--gold);font-size:.8rem;font-weight:500}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.rec div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.88rem}
+.rec b{display:block;color:var(--muted);font-weight:500;font-size:.76rem}
+.sec{font-family:var(--font-d);color:var(--gold2);margin:16px 0 6px;font-size:1.05rem}
+.sim{display:flex;flex-wrap:wrap;gap:8px}
+.offers{margin-top:14px;border:1px dashed var(--gold);border-radius:12px;padding:12px;display:none;gap:10px}
+.offers.on{display:grid}
+.offers .o-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.offers a,.offers .pill{color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:5px 12px;border-radius:99px;background:var(--panel2)}
+.offers a:hover{border-color:var(--gold)}
+.offers .pill{color:var(--text)}
+.offers small{color:var(--muted)}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:.84rem;color:var(--muted)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form input,.form select{width:100%}
+@media (max-width:480px){.bar{grid-template-columns:96px 1fr 30px}.rec{grid-template-columns:1fr}.mhead svg,.mhead img{height:76px}}
+</style>
+<div id="ovDetail" class="ov" role="dialog" aria-modal="true" aria-label="تفاصيل العطر"><div class="modal" id="detail"></div></div>
+<div id="ovAdd" class="ov" role="dialog" aria-modal="true" aria-label="إضافة عطر">
+  <div class="modal">
+    <button class="btn x" type="button" id="addClose" aria-label="إغلاق">✕</button>
+    <h2 style="margin:6px 0 12px;color:var(--gold2)">إضافة عطر يدوياً</h2>
+    <form id="addForm" class="form">
+      <div class="two">
+        <label>الاسم<input id="aName" class="fld" required></label>
+        <label>الماركة<input id="aBrand" class="fld" required></label>
+      </div>
+      <div class="two">
+        <label>الفئة<select id="aGender" class="fld"></select></label>
+        <label>نوع البيانات<select id="aSource" class="fld"><option value="community">تقييم مجتمع</option><option value="demo">بيانات تجريبية</option></select></label>
+      </div>
+      <div class="two">
+        <label>أدنى سعر (USD)<input id="aMin" class="fld" type="number" min="1" step="1" required value="50"></label>
+        <label>أعلى سعر (USD)<input id="aMax" class="fld" type="number" min="1" step="1" required value="100"></label>
+      </div>
+      <label>الاتجاه العطري (اختر واحداً أو أكثر)<select id="aFamily" class="fld" multiple size="6"></select></label>
+      <label>الفصول<select id="aSeason" class="fld" multiple size="5"></select></label>
+      <label>المناسبات<select id="aOcc" class="fld" multiple size="5"></select></label>
+      <div class="two">
+        <label>الفئة العمرية<select id="aAge" class="fld"></select></label>
+        <label>تقييم الجودة (1 إلى 10)<input id="aScore" class="fld" type="number" min="1" max="10" step="0.1" value="8"></label>
+      </div>
+      <div class="two">
+        <label>الثبات (1 إلى 100)<input id="aLon" class="fld" type="number" min="1" max="100" value="70"></label>
+        <label>الفوحان (1 إلى 100)<input id="aSil" class="fld" type="number" min="1" max="100" value="70"></label>
+      </div>
+      <label>القيمة مقابل السعر (1 إلى 100)<input id="aVal" class="fld" type="number" min="1" max="100" value="70"></label>
+      <label>المكونات العليا (مفصولة بفاصلة)<input id="aTop" class="fld" placeholder="برغموت، ليمون"></label>
+      <label>مكونات القلب<input id="aHeart" class="fld" placeholder="ياسمين، لافندر"></label>
+      <label>مكونات القاعدة<input id="aBase" class="fld" placeholder="مسك، عنبر"></label>
+      <label>صورة العطر (اختياري)<input id="aImg" class="fld" type="file" accept="image/*"></label>
+      <button class="btn gold" type="submit">حفظ العطر</button>
+    </form>
+  </div>
+</div>
+
+<script id="perfumes-data" type="application/json">{
+ "meta": {
+  "version": "1.0.0",
+  "currencyBase": "USD",
+  "lastUpdatedApprox": "2026-12-20",
+  "sourceType": "sample_data",
+  "note": "أسعار تقديرية بالدولار قابلة للتحويل تلقائياً إلى العملات العربية عبر جدول أسعار الصرف."
+ },
+ "perfumes": [
+  {
+   "id": "perf-01",
+   "name": "Bleu de Chanel Eau de Parfum",
+   "brand": "Chanel",
+   "gender": "men",
+   "vibe": "woody",
+   "seasons": [
+    "spring",
+    "autumn",
+    "all"
+   ],
+   "occasions": [
+    "daily",
+    "work",
+    "formal"
+   ],
+   "ageGroup": "25-40",
+   "priceTier": "luxury",
+   "priceUsdMin": 125,
+   "priceUsdMax": 165,
+   "qualityScore": 9.1,
+   "ratingType": "sample",
+   "performance": {
+    "longevity": 82,
+    "sillage": 76,
+    "valueForMoney": 74
+   },
+   "notes": {
+    "top": [
+     "جريب فروت",
+     "ليمون",
+     "نعناع",
+     "فلفل وردي"
+    ],
+    "heart": [
+     "زنجبيل",
+     "جوزة الطيب",
+     "ياسمين"
+    ],
+    "base": [
+     "خشب الأرز",
+     "خشب الصندل",
+     "بخور",
+     "عنبر"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الربيع والخريف (ويعمل جيداً طوال العام)",
+    "bestTime": "نهار ومساء خفيف",
+    "bestAge": "25–45 سنة"
+   },
+   "svgTheme": {
+    "primary": "#1d3557",
+    "accent": "#d4af37"
+   },
+   "alternatives": [
+    "perf-05",
+    "perf-11"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك أ",
+     "priceUsd": 132,
+     "url": "#"
+    },
+    {
+     "store": "متجر شريك ب",
+     "priceUsd": 148,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-02",
+   "name": "Sauvage Elixir",
+   "brand": "Dior",
+   "gender": "men",
+   "vibe": "oriental",
+   "seasons": [
+    "autumn",
+    "winter"
+   ],
+   "occasions": [
+    "evening",
+    "formal"
+   ],
+   "ageGroup": "25-40",
+   "priceTier": "luxury",
+   "priceUsdMin": 175,
+   "priceUsdMax": 225,
+   "qualityScore": 9.4,
+   "ratingType": "community",
+   "performance": {
+    "longevity": 96,
+    "sillage": 92,
+    "valueForMoney": 80
+   },
+   "notes": {
+    "top": [
+     "قرفة",
+     "جوزة الطيب",
+     "هيل",
+     "جريب فروت"
+    ],
+    "heart": [
+     "لافندر"
+    ],
+    "base": [
+     "عرق السوس",
+     "خشب الصندل",
+     "عنبر",
+     "باتشولي",
+     "نجيل الهند"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الشتاء والليالي الباردة",
+    "bestTime": "مساء ومناسبات رسمية",
+    "bestAge": "25–50 سنة"
+   },
+   "svgTheme": {
+    "primary": "#161925",
+    "accent": "#c9a227"
+   },
+   "alternatives": [
+    "perf-06",
+    "perf-09"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك أ",
+     "priceUsd": 185,
+     "url": "#"
+    },
+    {
+     "store": "متجر شريك ج",
+     "priceUsd": 210,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-03",
+   "name": "Acqua di Giò Parfum",
+   "brand": "Giorgio Armani",
+   "gender": "men",
+   "vibe": "fresh",
+   "seasons": [
+    "spring",
+    "summer",
+    "all"
+   ],
+   "occasions": [
+    "daily",
+    "work",
+    "sport"
+   ],
+   "ageGroup": "all",
+   "priceTier": "mid",
+   "priceUsdMin": 95,
+   "priceUsdMax": 135,
+   "qualityScore": 8.7,
+   "ratingType": "sample",
+   "performance": {
+    "longevity": 78,
+    "sillage": 72,
+    "valueForMoney": 84
+   },
+   "notes": {
+    "top": [
+     "برغموت",
+     "نوتات بحرية"
+    ],
+    "heart": [
+     "إكليل الجبل",
+     "ميرمية",
+     "إبرة الراعي"
+    ],
+    "base": [
+     "باتشولي",
+     "بخور"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الصيف والربيع",
+    "bestTime": "نهار وحرارة مرتفعة",
+    "bestAge": "مناسب لكل الأعمار"
+   },
+   "svgTheme": {
+    "primary": "#2b5876",
+    "accent": "#90e0ef"
+   },
+   "alternatives": [
+    "perf-05",
+    "perf-11"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك ب",
+     "priceUsd": 102,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-04",
+   "name": "Libre Eau de Parfum",
+   "brand": "Yves Saint Laurent",
+   "gender": "women",
+   "vibe": "floral",
+   "seasons": [
+    "autumn",
+    "winter",
+    "spring"
+   ],
+   "occasions": [
+    "daily",
+    "work",
+    "evening"
+   ],
+   "ageGroup": "25-40",
+   "priceTier": "luxury",
+   "priceUsdMin": 120,
+   "priceUsdMax": 160,
+   "qualityScore": 8.9,
+   "ratingType": "community",
+   "performance": {
+    "longevity": 85,
+    "sillage": 82,
+    "valueForMoney": 79
+   },
+   "notes": {
+    "top": [
+     "لافندر",
+     "يوسفي",
+     "كشمش أسود"
+    ],
+    "heart": [
+     "زهر البرتقال",
+     "ياسمين",
+     "لافندر"
+    ],
+    "base": [
+     "فانيليا مدغشقر",
+     "مسك",
+     "عنبر",
+     "أرز"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الخريف والشتاء والربيع المعتدل",
+    "bestTime": "نهار أنيق ومساء",
+    "bestAge": "22–45 سنة"
+   },
+   "svgTheme": {
+    "primary": "#4a2c40",
+    "accent": "#e5b869"
+   },
+   "alternatives": [
+    "perf-08",
+    "perf-10"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك أ",
+     "priceUsd": 128,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-05",
+   "name": "Terre d'Hermès Eau Intense Vétiver",
+   "brand": "Hermès",
+   "gender": "men",
+   "vibe": "woody",
+   "seasons": [
+    "spring",
+    "autumn",
+    "summer"
+   ],
+   "occasions": [
+    "work",
+    "formal",
+    "daily"
+   ],
+   "ageGroup": "40+",
+   "priceTier": "luxury",
+   "priceUsdMin": 115,
+   "priceUsdMax": 155,
+   "qualityScore": 9.0,
+   "ratingType": "sample",
+   "performance": {
+    "longevity": 84,
+    "sillage": 75,
+    "valueForMoney": 82
+   },
+   "notes": {
+    "top": [
+     "برغموت",
+     "ليمون",
+     "جريب فروت"
+    ],
+    "heart": [
+     "إبرة الراعي",
+     "فلفل سيتشوان"
+    ],
+    "base": [
+     "نجيل الهند",
+     "عنبر",
+     "باتشولي",
+     "أوليبانوم"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الربيع والخريف",
+    "bestTime": "اجتماعات وعمل رسمي",
+    "bestAge": "30+ سنة"
+   },
+   "svgTheme": {
+    "primary": "#5c3a21",
+    "accent": "#d9a760"
+   },
+   "alternatives": [
+    "perf-01",
+    "perf-03"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك ب",
+     "priceUsd": 122,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-06",
+   "name": "Grand Soir",
+   "brand": "Maison Francis Kurkdjian",
+   "gender": "unisex",
+   "vibe": "oriental",
+   "seasons": [
+    "winter",
+    "autumn"
+   ],
+   "occasions": [
+    "evening",
+    "formal"
+   ],
+   "ageGroup": "25-40",
+   "priceTier": "luxury",
+   "priceUsdMin": 230,
+   "priceUsdMax": 285,
+   "qualityScore": 9.5,
+   "ratingType": "community",
+   "performance": {
+    "longevity": 94,
+    "sillage": 90,
+    "valueForMoney": 73
+   },
+   "notes": {
+    "top": [
+     "لابدانوم"
+    ],
+    "heart": [
+     "سيام بنزوين"
+    ],
+    "base": [
+     "عنبر",
+     "فانيليا",
+     "حبوب التونكا"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الشتاء",
+    "bestTime": "سهرات ومناسبات مسائية",
+    "bestAge": "25–55 سنة"
+   },
+   "svgTheme": {
+    "primary": "#3b2314",
+    "accent": "#f0c45b"
+   },
+   "alternatives": [
+    "perf-02",
+    "perf-09"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك ج",
+     "priceUsd": 245,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-07",
+   "name": "Light Blue Eau Intense",
+   "brand": "Dolce&Gabbana",
+   "gender": "women",
+   "vibe": "citrus",
+   "seasons": [
+    "summer",
+    "spring"
+   ],
+   "occasions": [
+    "daily",
+    "sport"
+   ],
+   "ageGroup": "18-25",
+   "priceTier": "mid",
+   "priceUsdMin": 75,
+   "priceUsdMax": 110,
+   "qualityScore": 8.2,
+   "ratingType": "sample",
+   "performance": {
+    "longevity": 70,
+    "sillage": 71,
+    "valueForMoney": 86
+   },
+   "notes": {
+    "top": [
+     "ليمون",
+     "تفاح أخضر"
+    ],
+    "heart": [
+     "قطيفة",
+     "ياسمين"
+    ],
+    "base": [
+     "مسك",
+     "عنبر"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الصيف",
+    "bestTime": "نهار حار ومشاوير سريعة",
+    "bestAge": "18–35 سنة"
+   },
+   "svgTheme": {
+    "primary": "#2c7da0",
+    "accent": "#caf0f8"
+   },
+   "alternatives": [
+    "perf-11",
+    "perf-03"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك أ",
+     "priceUsd": 82,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-08",
+   "name": "Black Opium Eau de Parfum",
+   "brand": "Yves Saint Laurent",
+   "gender": "women",
+   "vibe": "gourmand",
+   "seasons": [
+    "autumn",
+    "winter"
+   ],
+   "occasions": [
+    "evening"
+   ],
+   "ageGroup": "18-25",
+   "priceTier": "mid",
+   "priceUsdMin": 95,
+   "priceUsdMax": 135,
+   "qualityScore": 8.5,
+   "ratingType": "community",
+   "performance": {
+    "longevity": 80,
+    "sillage": 81,
+    "valueForMoney": 81
+   },
+   "notes": {
+    "top": [
+     "كمثرى",
+     "فلفل وردي",
+     "زهر البرتقال"
+    ],
+    "heart": [
+     "قهوة",
+     "ياسمين",
+     "لوز مر",
+     "عرق السوس"
+    ],
+    "base": [
+     "فانيليا",
+     "باتشولي",
+     "خشب الأرز",
+     "كشمير"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الخريف والشتاء",
+    "bestTime": "مساء ولقاءات",
+    "bestAge": "20–40 سنة"
+   },
+   "svgTheme": {
+    "primary": "#241726",
+    "accent": "#d8a48f"
+   },
+   "alternatives": [
+    "perf-04",
+    "perf-12"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك ب",
+     "priceUsd": 104,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-09",
+   "name": "Oud Wood",
+   "brand": "Tom Ford",
+   "gender": "unisex",
+   "vibe": "woody",
+   "seasons": [
+    "winter",
+    "autumn"
+   ],
+   "occasions": [
+    "formal",
+    "evening",
+    "work"
+   ],
+   "ageGroup": "40+",
+   "priceTier": "luxury",
+   "priceUsdMin": 215,
+   "priceUsdMax": 270,
+   "qualityScore": 9.2,
+   "ratingType": "sample",
+   "performance": {
+    "longevity": 81,
+    "sillage": 77,
+    "valueForMoney": 71
+   },
+   "notes": {
+    "top": [
+     "خشب الورد البرازيلي",
+     "هيل",
+     "فلفل سيتشوان"
+    ],
+    "heart": [
+     "عود",
+     "خشب الصندل",
+     "نجيل الهند"
+    ],
+    "base": [
+     "حبوب التونكا",
+     "فانيليا",
+     "عنبر"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الشتاء والليالي المعتدلة",
+    "bestTime": "مناسبات راقية ومكاتب فاخرة",
+    "bestAge": "30+ سنة"
+   },
+   "svgTheme": {
+    "primary": "#2b2118",
+    "accent": "#bfa15f"
+   },
+   "alternatives": [
+    "perf-06",
+    "perf-02"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك ج",
+     "priceUsd": 228,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-10",
+   "name": "Delina Eau de Parfum",
+   "brand": "Parfums de Marly",
+   "gender": "women",
+   "vibe": "floral",
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "occasions": [
+    "evening",
+    "formal",
+    "daily"
+   ],
+   "ageGroup": "25-40",
+   "priceTier": "luxury",
+   "priceUsdMin": 250,
+   "priceUsdMax": 310,
+   "qualityScore": 9.3,
+   "ratingType": "community",
+   "performance": {
+    "longevity": 89,
+    "sillage": 88,
+    "valueForMoney": 75
+   },
+   "notes": {
+    "top": [
+     "ليتشي",
+     "راوند",
+     "برغموت",
+     "جوزة الطيب"
+    ],
+    "heart": [
+     "ورد تركي",
+     "فاوانيا",
+     "مسك",
+     "فانيليا"
+    ],
+    "base": [
+     "كشمير",
+     "بخور",
+     "أرز",
+     "نجيل الهند"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الربيع وبداية الخريف",
+    "bestTime": "مناسبات وحفلات",
+    "bestAge": "22–45 سنة"
+   },
+   "svgTheme": {
+    "primary": "#6e3b46",
+    "accent": "#f3c6cf"
+   },
+   "alternatives": [
+    "perf-04",
+    "perf-08"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك ج",
+     "priceUsd": 268,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-11",
+   "name": "Club de Nuit Intense Man",
+   "brand": "Armaf",
+   "gender": "men",
+   "vibe": "citrus",
+   "seasons": [
+    "spring",
+    "summer",
+    "all"
+   ],
+   "occasions": [
+    "daily",
+    "work",
+    "sport"
+   ],
+   "ageGroup": "18-25",
+   "priceTier": "budget",
+   "priceUsdMin": 35,
+   "priceUsdMax": 55,
+   "qualityScore": 8.4,
+   "ratingType": "community",
+   "performance": {
+    "longevity": 88,
+    "sillage": 86,
+    "valueForMoney": 96
+   },
+   "notes": {
+    "top": [
+     "ليمون",
+     "أناناس",
+     "برغموت",
+     "تفاح",
+     "كشمش أسود"
+    ],
+    "heart": [
+     "بتولا",
+     "ياسمين",
+     "ورد"
+    ],
+    "base": [
+     "مسك",
+     "عنبر",
+     "باتشولي",
+     "فانيليا"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الربيع والصيف",
+    "bestTime": "نهار واستخدام يومي اقتصادي",
+    "bestAge": "18–35 سنة"
+   },
+   "svgTheme": {
+    "primary": "#1f2421",
+    "accent": "#adb5bd"
+   },
+   "alternatives": [
+    "perf-01",
+    "perf-03"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك أ",
+     "priceUsd": 42,
+     "url": "#"
+    }
+   ]
+  },
+  {
+   "id": "perf-12",
+   "name": "Khamrah",
+   "brand": "Lattafa",
+   "gender": "unisex",
+   "vibe": "gourmand",
+   "seasons": [
+    "winter",
+    "autumn"
+   ],
+   "occasions": [
+    "evening",
+    "daily"
+   ],
+   "ageGroup": "all",
+   "priceTier": "budget",
+   "priceUsdMin": 32,
+   "priceUsdMax": 50,
+   "qualityScore": 8.6,
+   "ratingType": "community",
+   "performance": {
+    "longevity": 91,
+    "sillage": 87,
+    "valueForMoney": 97
+   },
+   "notes": {
+    "top": [
+     "قرفة",
+     "جوزة الطيب",
+     "برغموت"
+    ],
+    "heart": [
+     "تمر",
+     "برالين",
+     "زنبق الوادي",
+     "ماهوجني"
+    ],
+    "base": [
+     "فانيليا",
+     "حبوب التونكا",
+     "مر",
+     "بنزوين",
+     "عود"
+    ]
+   },
+   "recommendation": {
+    "bestSeason": "الشتاء",
+    "bestTime": "مساء وأجواء باردة",
+    "bestAge": "مناسب لكل الأعمار"
+   },
+   "svgTheme": {
+    "primary": "#4a2511",
+    "accent": "#e09f3e"
+   },
+   "alternatives": [
+    "perf-08",
+    "perf-06"
+   ],
+   "offers": [
+    {
+     "store": "متجر شريك أ",
+     "priceUsd": 38,
+     "url": "#"
+    }
+   ]
+  }
+ ]
+}</script>
+<script>
+/* ============ العملات: الأسعار الاحتياطية (وحدة لكل 1 دولار) ============ */
+const FALLBACK_RATES_PER_USD = {
+  USD:1, MAD:9.9, SAR:3.75, AED:3.6725, EGP:48.5, KWD:0.307, QAR:3.64, BHD:0.376, OMR:0.385, JOD:0.709,
+  DZD:134, TND:3.0, LYD:5.4, LBP:89500, SDG:600, YER:250, IQD:1310, SYP:13000, MRU:40, DJF:177.7, KMF:460, SOS:571
+};
+const FALLBACK_DATE = '2026-06-30';
+const CURRENCIES = [
+  ['USD','الدولار الأمريكي','$'],['MAD','الدرهم المغربي','د.م'],['SAR','الريال السعودي','ر.س'],['AED','الدرهم الإماراتي','د.إ'],
+  ['EGP','الجنيه المصري','ج.م'],['KWD','الدينار الكويتي','د.ك'],['QAR','الريال القطري','ر.ق'],['BHD','الدينار البحريني','د.ب'],
+  ['OMR','الريال العماني','ر.ع'],['JOD','الدينار الأردني','د.أ'],['DZD','الدينار الجزائري','د.ج'],['TND','الدينار التونسي','د.ت'],
+  ['LYD','الدينار الليبي','د.ل'],['LBP','الليرة اللبنانية','ل.ل'],['SDG','الجنيه السوداني','ج.س'],['YER','الريال اليمني','ر.ي'],
+  ['IQD','الدينار العراقي','د.ع'],['SYP','الليرة السورية','ل.س'],['MRU','الأوقية الموريتانية','أ.م'],['DJF','الفرنك الجيبوتي','ف.ج'],
+  ['KMF','الفرنك القمري','ف.ق'],['SOS','الشلن الصومالي','ش.ص']
+];
+const API_PRIMARY = 'https://open.er-api.com/v6/latest/USD';
+const API_BACKUP = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json';
+const RATES_TTL_MS = 12 * 3600 * 1000;
+const FETCH_TIMEOUT_MS = 5000;
+
+/* ============ خيارات الفلاتر وخرائط ترجمة قيم ملف JSON ============ */
+const SEASONS = ['صيف','شتاء','ربيع','خريف','كل الفصول'];
+const OCCASIONS = ['يومي','عمل','سهرات','رسمي','رياضي'];
+const FAMILIES = ['شرقي','خشبي','حمضي','زهري','غورماند','منعش'];
+const AGES = ['18–25','25–40','+40','للجميع'];
+const GENDERS = ['رجالي','نسائي','يونيسكس'];
+const TIERS = ['اقتصادي','متوسط','فاخر'];
+const MAP = {
+  gender:{men:'رجالي',women:'نسائي',unisex:'يونيسكس'},
+  vibe:{oriental:'شرقي',woody:'خشبي',citrus:'حمضي',floral:'زهري',gourmand:'غورماند',fresh:'منعش'},
+  season:{summer:'صيف',winter:'شتاء',spring:'ربيع',autumn:'خريف',all:'كل الفصول'},
+  occ:{daily:'يومي',work:'عمل',evening:'سهرات',formal:'رسمي',sport:'رياضي'},
+  age:{'18-25':'18–25','25-40':'25–40','40+':'+40',all:'للجميع'},
+  tier:{budget:'اقتصادي',mid:'متوسط',luxury:'فاخر'}
+};
+
+/* ============ قاعدة البيانات: ملف JSON المدمج أعلاه (استبدله ببياناتك) ============
+   حقل image اختياري لكل عطر: رابط صورة مرخّصة (يعمل بعد النقل إلى استضافتك) أو data URI. وإلا تُرسم زجاجة SVG. */
+const RAW = JSON.parse(document.getElementById('perfumes-data').textContent);
+const tr = (m, k) => (m[k] || k);
+function normalize(p){
+  return {
+    id:p.id, name:p.name, brand:p.brand, gender:tr(MAP.gender, p.gender),
+    family:[tr(MAP.vibe, p.vibe)], seasons:p.seasons.map(s => tr(MAP.season, s)),
+    occasions:p.occasions.map(o => tr(MAP.occ, o)), ages:[tr(MAP.age, p.ageGroup)], tier:tr(MAP.tier, p.priceTier),
+    priceUsdMin:p.priceUsdMin, priceUsdMax:p.priceUsdMax, score:p.qualityScore,
+    longevity:p.performance.longevity, sillage:p.performance.sillage, value:p.performance.valueForMoney,
+    source:p.ratingType === 'community' ? 'community' : 'demo', updated:RAW.meta.lastUpdatedApprox,
+    theme:p.svgTheme || {primary:'#2b2118', accent:'#d4a95a'},
+    top:p.notes.top, heart:p.notes.heart, base:p.notes.base, rec:p.recommendation,
+    similar:p.alternatives || [], offers:p.offers || [], image:p.image || ''
+  };
+}
+const BASE = RAW.perfumes.map(normalize);
+function tierOf(max){ return max < 70 ? 'اقتصادي' : max < 160 ? 'متوسط' : 'فاخر'; }
+function fixCustom(c){
+  c.theme = c.theme || {primary:`hsl(${c.hue || 40} 40% 20%)`, accent:'#d4a95a'};
+  if (c.score == null) c.score = c.rating ? c.rating * 2 : 8;
+  for (const k of ['longevity','sillage','value']) if (c[k] <= 10) c[k] = c[k] * 10;
+  c.tier = c.tier || tierOf(c.priceUsdMax);
+  c.rec = c.rec || {bestSeason:c.seasons.join('، '), bestTime:c.time || c.occasions.join('، '), bestAge:c.ages.join('، ')};
+  c.offers = c.offers || []; c.similar = c.similar || []; c.image = c.image || '';
+  c.top = c.top || []; c.heart = c.heart || []; c.base = c.base || [];
+  return c;
+}
+
+/* ============ أدوات مساعدة ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const NF = new Intl.NumberFormat('ar-u-nu-latn', {maximumFractionDigits:0});
+const NF1 = new Intl.NumberFormat('ar-u-nu-latn', {minimumFractionDigits:1, maximumFractionDigits:1});
+const NF2 = new Intl.NumberFormat('ar-u-nu-latn', {maximumFractionDigits:2});
+
+/* ============ الحالة ============ */
+const state = {
+  rates:{...FALLBACK_RATES_PER_USD},
+  currency:store.get('ra_currency', 'USD'),
+  custom:store.get('ra_custom', []).map(fixCustom),
+  favs:store.get('ra_favs', []),
+  imgs:store.get('ra_imgs', {}),
+  quizAns:null,
+  cmp:store.get('ra_cmp2', [BASE[0].id, BASE[1].id]),
+  filters:{q:'',season:'',occ:'',fam:'',age:'',gender:'',tier:'',pMin:0,pMax:400,fav:false}
+};
+const all = () => BASE.concat(state.custom);
+const byId = id => all().find(p => p.id === id);
+const curInfo = c => CURRENCIES.find(x => x[0] === c) || CURRENCIES[0];
+
+/* ============ تنسيق الأسعار ============ */
+function conv(usd, code){
+  let v = usd * (state.rates[code || state.currency] || 1);
+  if (v >= 100000) v = Math.round(v / 1000) * 1000;
+  else if (v >= 1000) v = Math.round(v / 10) * 10;
+  else if (v >= 10) v = Math.round(v);
+  else v = Math.round(v * 100) / 100;
+  return v;
+}
+function fmt(v){ return v >= 10 ? NF.format(v) : NF2.format(v); }
+function money(usd, code){ const c = curInfo(code || state.currency); return `${fmt(conv(usd, c[0]))} ${c[2]}`; }
+function priceRange(p, code){
+  const c = curInfo(code || state.currency);
+  return `${fmt(conv(p.priceUsdMin, c[0]))} – ${fmt(conv(p.priceUsdMax, c[0]))} ${c[2]}`;
+}
+
+/* ============ جلب الأسعار ============ */
+function setBadge(kind, text){ const b = $('rateBadge'); b.className = 'badge ' + kind; $('rateText').textContent = text; }
+function dateAr(ts){
+  try{ return new Date(ts).toLocaleString('ar-u-nu-latn', {dateStyle:'medium', timeStyle:'short'}); }catch(e){ return new Date(ts).toISOString().slice(0,10); }
+}
+function pickRates(src){
+  const out = {USD:1};
+  for (const [code] of CURRENCIES){
+    const v = Number(src[code] ?? src[code.toLowerCase()]);
+    out[code] = v > 0 ? v : FALLBACK_RATES_PER_USD[code];
+  }
+  return out;
+}
+async function fetchJson(url){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS);
+  try{
+    const r = await fetch(url, {signal:ctl.signal, cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function fetchLive(){
+  try{
+    const j = await fetchJson(API_PRIMARY);
+    if (j && j.rates) return pickRates(j.rates);
+    throw new Error('bad');
+  }catch(e){
+    const j = await fetchJson(API_BACKUP);
+    if (j && j.usd) return pickRates(j.usd);
+    throw new Error('bad');
+  }
+}
+async function loadRates(force){
+  const cache = store.get('ra_rates', null);
+  const fresh = cache && cache.rates && (Date.now() - cache.ts) < RATES_TTL_MS;
+  if (!force && fresh){
+    state.rates = cache.rates;
+    setBadge('cached', `مخزّن مؤقتاً · آخر تحديث ${dateAr(cache.ts)}`);
+    return render();
+  }
+  setBadge('', 'جارٍ تحديث الأسعار…');
+  try{
+    state.rates = await fetchLive();
+    const ts = Date.now();
+    store.set('ra_rates', {rates:state.rates, ts});
+    setBadge('live', `مباشر (API) · آخر تحديث ${dateAr(ts)}`);
+  }catch(e){
+    if (cache && cache.rates){
+      state.rates = cache.rates;
+      setBadge('cached', `مخزّن مؤقتاً (تعذّر التحديث) · آخر تحديث ${dateAr(cache.ts)}`);
+    } else {
+      state.rates = {...FALLBACK_RATES_PER_USD};
+      setBadge('fallback', `احتياطي (بدون إنترنت) · أسعار بتاريخ ${FALLBACK_DATE}`);
+    }
+  }
+  render();
+}
+
+/* ============ رسم الزجاجة SVG (قابل للاستبدال) ============ */
+function bottle(p){
+  const k = p.id.replace(/\W/g, ''), a = esc(p.theme.accent), c = esc(p.theme.primary);
+  const shape = (p.name.length + p.brand.length) % 3;
+  const G = [
+    {body:'M24 62Q24 54 32 54H68Q76 54 76 62V124Q76 132 68 132H32Q24 132 24 124Z', liq:'M28 72H72V123Q72 128 67 128H33Q28 128 28 123Z', neck:[42,43,16,12], cap:[37,14,26,29], lab:[33,86,34,28], hl:'M30 64V120'},
+    {body:'M22 128V86Q22 54 50 54Q78 54 78 86V128Q78 134 72 134H28Q22 134 22 128Z', liq:'M26 92Q26 66 50 66Q74 66 74 92V127Q74 130 71 130H29Q26 130 26 127Z', neck:[42,43,16,12], cap:[38,14,24,29], lab:[33,92,34,28], hl:'M29 90V124'},
+    {body:'M30 56H70Q74 56 74 60V130Q74 134 70 134H30Q26 134 26 130V60Q26 56 30 56Z', liq:'M30 68H70V129Q70 130 69 130H31Q30 130 30 129Z', neck:[44,46,12,10], cap:[40,10,20,36], lab:[32,88,36,30], hl:'M31 66V124'}
+  ][shape];
+  const [nx, ny, nw, nh] = G.neck, [cx, cy, cw, ch] = G.cap, [lx, ly, lw, lh] = G.lab;
+  const brand = esc(p.brand.split(/\s+/)[0].slice(0, 11).toUpperCase());
+  const nm = esc(p.name.length > 15 ? p.name.slice(0, 14) + '…' : p.name);
+  return `<svg viewBox="0 0 100 142" role="img" aria-label="زجاجة ${esc(p.name)}"><defs>
+    <linearGradient id="l${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" style="stop-color:color-mix(in srgb,${c} 55%,#fff)"/><stop offset="1" stop-color="${c}"/></linearGradient>
+    <linearGradient id="m${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a4420"/><stop offset=".3" stop-color="${a}"/><stop offset=".55" stop-color="#fff7d6"/><stop offset=".8" stop-color="${a}"/><stop offset="1" stop-color="#4d3a1b"/></linearGradient>
+    <linearGradient id="s${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient></defs>
+  <ellipse cx="50" cy="136" rx="30" ry="3.5" fill="#000" opacity=".45"/>
+  <rect x="${nx}" y="${ny}" width="${nw}" height="${nh}" fill="url(#m${k})" opacity=".85"/>
+  <path d="${G.body}" fill="rgba(255,255,255,.07)" stroke="${a}" stroke-width="1.4"/>
+  <path d="${G.liq}" fill="url(#l${k})" opacity=".93"/>
+  <path d="${G.body}" fill="url(#s${k})"/>
+  <path d="${G.hl}" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="2" fill="#f3ebdd" opacity=".92" stroke="${a}" stroke-width=".8"/>
+  <rect x="${lx}" y="${ly}" width="${lw}" height="3" fill="${a}"/>
+  <text x="50" y="${ly + 13}" text-anchor="middle" font-size="6.6" font-weight="700" fill="#1a1209" font-family="Tajawal,sans-serif" letter-spacing=".4">${brand}</text>
+  <text x="50" y="${ly + 22}" text-anchor="middle" font-size="5" fill="#4a3a22" font-family="Tajawal,sans-serif">${nm}</text>
+  <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="3" fill="url(#m${k})" stroke="#00000055" stroke-width=".6"/>
+  <rect x="${cx}" y="${cy + ch - 4}" width="${cw}" height="2" fill="#00000040"/></svg>`;
+}
+function art(p){
+  const src = state.imgs[p.id] || p.image;
+  return src ? `<img src="${esc(src)}" alt="${esc(p.name)}" data-fb="${esc(p.id)}" loading="lazy">` : bottle(p);
+}
+document.addEventListener('error', e => {
+  const t = e.target;
+  if (t && t.tagName === 'IMG' && t.dataset.fb){
+    const p = byId(t.dataset.fb);
+    if (p){ const d = document.createElement('div'); d.innerHTML = bottle(p); t.replaceWith(d.firstElementChild); }
+  }
+}, true);
+function readImg(file){
+  return new Promise((res, rej) => {
+    if (!file || !/^image\//.test(file.type)) return rej(new Error('type'));
+    const fr = new FileReader();
+    fr.onerror = () => rej(new Error('read'));
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => rej(new Error('img'));
+      im.onload = () => {
+        const s = Math.min(1, 480 / Math.max(im.width, im.height));
+        const cv = document.createElement('canvas'); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+        const cx = cv.getContext('2d'); cx.fillStyle = '#f3ebdd'; cx.fillRect(0, 0, cv.width, cv.height);
+        cx.drawImage(im, 0, 0, cv.width, cv.height);
+        res(cv.toDataURL('image/jpeg', .82));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function setImg(id, data){
+  const prev = state.imgs[id];
+  if (data) state.imgs[id] = data; else delete state.imgs[id];
+  try{ localStorage.setItem('ra_imgs', JSON.stringify(state.imgs)); return true; }
+  catch(e){ if (prev) state.imgs[id] = prev; else delete state.imgs[id]; return false; }
+}
+const srcBadge = p => p.source === 'community' ? '<span class="comm">تقييم مجتمع</span>' : '<span class="demo">بيانات تجريبية</span>';
+
+/* ============ الفلترة والرسم ============ */
+function matches(p){
+  const f = state.filters;
+  if (f.q && !(p.name + ' ' + p.brand).toLowerCase().includes(f.q.trim().toLowerCase())) return false;
+  if (f.season && !(p.seasons.includes(f.season) || (f.season !== 'كل الفصول' && p.seasons.includes('كل الفصول')))) return false;
+  if (f.occ && !p.occasions.includes(f.occ)) return false;
+  if (f.fam && !p.family.includes(f.fam)) return false;
+  if (f.age && !(p.ages.includes(f.age) || p.ages.includes('للجميع'))) return false;
+  if (f.gender && p.gender !== f.gender) return false;
+  if (f.tier && p.tier !== f.tier) return false;
+  if (p.priceUsdMax < f.pMin || p.priceUsdMin > f.pMax) return false;
+  if (f.fav && !state.favs.includes(p.id)) return false;
+  return true;
+}
+function cardHtml(p){
+  const fav = state.favs.includes(p.id);
+  return `<article class="card">
+    <div class="art" style="background:radial-gradient(circle at 50% 40%,${esc(p.theme.primary)},var(--panel) 85%)">
+      <button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}">${fav ? '♥' : '♡'}</button>
+      <div class="src">${srcBadge(p)}</div>
+      ${art(p)}
+    </div>
+    <div class="body">
+      <h3>${esc(p.name)}</h3>
+      <div class="brand2">${esc(p.brand)} · ${esc(p.gender)}</div>
+      <div class="tags">${p.family.map(x => `<span class="tag gold">${esc(x)}</span>`).join('')}<span class="tag">${esc(p.tier)}</span></div>
+      <div class="price2">${priceRange(p)}<small>تقريبي · تحديث ${esc(p.updated)}</small></div>
+      <div class="score"><span>الجودة</span><div class="tr"><i style="width:${p.score * 10}%"></i></div><b>${NF1.format(p.score)}/10</b></div>
+      <div class="acts">
+        <button class="btn sm gold" type="button" data-open="${esc(p.id)}">التفاصيل</button>
+        <button class="btn sm" type="button" data-cmp="${esc(p.id)}">قارن</button>
+      </div>
+    </div></article>`;
+}
+function render(){
+  const list = all().filter(matches);
+  $('count').textContent = `${NF.format(list.length)} من ${NF.format(all().length)} عطراً`;
+  $('grid').innerHTML = list.length ? list.map(cardHtml).join('') :
+    `<div class="empty" style="grid-column:1/-1"><h3>لا توجد عطور مطابقة</h3><div>جرّب توسيع نطاق السعر أو إزالة بعض الفلاتر.</div><button class="btn gold" type="button" id="emptyReset">إعادة ضبط الفلاتر</button></div>`;
+  const eb = $('emptyReset'); if (eb) eb.onclick = resetFilters;
+  const c = curInfo(state.currency), f = state.filters;
+  $('priceLbl').textContent = `نطاق السعر: ${fmt(conv(f.pMin))} – ${fmt(conv(f.pMax))} ${c[2]}` + (f.pMax >= 400 ? ' أو أكثر' : '');
+  $('stPerf').textContent = NF.format(all().length);
+  renderCompare(); renderFavs(); updateQuizLabels(); renderQuizResult();
+}
+function renderFavs(){
+  const f = state.favs.map(byId).filter(Boolean);
+  $('favList').innerHTML = f.length
+    ? f.map(p => `<button class="btn sm" type="button" data-open="${esc(p.id)}">${esc(p.name)} · ${esc(p.brand)}</button>`).join('')
+    : '<span style="color:var(--muted)">لم تضف عطوراً بعد. اضغط ♡ على أي بطاقة.</span>';
+}
+
+/* ============ المقارنة ============ */
+function fillCmpSelects(){
+  const opts = all().map(p => `<option value="${esc(p.id)}">${esc(p.brand)} · ${esc(p.name)}</option>`).join('');
+  $('cmpA').innerHTML = opts; $('cmpB').innerHTML = opts;
+  if (!byId(state.cmp[0])) state.cmp[0] = all()[0].id;
+  if (!byId(state.cmp[1])) state.cmp[1] = all()[1].id;
+  $('cmpA').value = state.cmp[0]; $('cmpB').value = state.cmp[1];
+}
+function renderCompare(){
+  const a = byId(state.cmp[0]), b = byId(state.cmp[1]);
+  if (!a || !b) return;
+  const cls = (x, y, hi = true) => x === y ? ['',''] : (hi ? x > y : x < y) ? ['win',''] : ['','win'];
+  const row = (label, va, vb, c = ['','']) => `<tr><th>${label}</th><td class="${c[0]}">${va}</td><td class="${c[1]}">${vb}</td></tr>`;
+  const num = k => cls(a[k], b[k]);
+  $('cmpOut').innerHTML = `<table><thead><tr><th></th><th>${esc(a.name)}<br><small style="color:var(--muted)">${esc(a.brand)}</small></th><th>${esc(b.name)}<br><small style="color:var(--muted)">${esc(b.brand)}</small></th></tr></thead><tbody>
+    ${row('السعر', priceRange(a), priceRange(b), cls(a.priceUsdMin + a.priceUsdMax, b.priceUsdMin + b.priceUsdMax, false))}
+    ${row('تقييم الجودة', NF1.format(a.score) + ' / 10', NF1.format(b.score) + ' / 10', num('score'))}
+    ${row('الثبات', a.longevity + ' / 100', b.longevity + ' / 100', num('longevity'))}
+    ${row('الفوحان', a.sillage + ' / 100', b.sillage + ' / 100', num('sillage'))}
+    ${row('القيمة مقابل السعر', a.value + ' / 100', b.value + ' / 100', num('value'))}
+    ${row('مستوى السعر', esc(a.tier), esc(b.tier))}
+    ${row('الاتجاه', esc(a.family.join('، ')), esc(b.family.join('، ')))}
+    ${row('الفصول', esc(a.seasons.join('، ')), esc(b.seasons.join('، ')))}
+    ${row('المناسبات', esc(a.occasions.join('، ')), esc(b.occasions.join('، ')))}
+    ${row('الفئة العمرية', esc(a.ages.join('، ')), esc(b.ages.join('، ')))}
+    ${row('القاعدة', esc(a.base.join('، ')), esc(b.base.join('، ')))}
+  </tbody></table>`;
+}
+function addToCompare(id, jump){
+  if (!state.cmp.includes(id)) state.cmp = [state.cmp[1], id];
+  store.set('ra_cmp2', state.cmp);
+  $('cmpA').value = state.cmp[0]; $('cmpB').value = state.cmp[1];
+  renderCompare();
+  if (jump){ closeDetail(); $('compare').scrollIntoView(); }
+}
+
+/* ============ نافذة التفاصيل ============ */
+let currentId = null;
+function openDetail(id){
+  const p = byId(id); if (!p) return;
+  currentId = id;
+  const bar = (l, v) => `<div class="bar"><span>${l}</span><div class="tr"><i style="width:${v}%"></i></div><b>${v}</b></div>`;
+  const sims = (p.similar || []).map(byId).filter(Boolean);
+  $('detail').innerHTML = `
+    <button class="btn x" type="button" id="dClose" aria-label="إغلاق">✕</button>
+    <div class="mhead">${art(p)}<div>
+      <h2>${esc(p.name)}</h2><div style="color:var(--muted)">${esc(p.brand)} · ${esc(p.gender)} · ${esc(p.tier)}</div>
+      <div class="score" style="margin-top:6px"><span>الجودة</span><div class="tr" style="min-width:80px"><i style="width:${p.score * 10}%"></i></div><b>${NF1.format(p.score)}/10</b></div>
+      <div class="src" style="margin-top:6px">${srcBadge(p)}</div></div></div>
+    <div class="price2">${priceRange(p)}<small>تقريبي · تحديث ${esc(p.updated)}</small></div>
+    <div class="bars">${bar('الثبات', p.longevity)}${bar('الفوحان', p.sillage)}${bar('القيمة مقابل السعر', p.value)}</div>
+    <div class="sec">هرم العطر</div>
+    <div class="pyr">
+      <div><b>المكونات العليا</b>${esc(p.top.join('، ') || '—')}</div>
+      <div><b>مكونات القلب</b>${esc(p.heart.join('، ') || '—')}</div>
+      <div><b>مكونات القاعدة</b>${esc(p.base.join('، ') || '—')}</div>
+    </div>
+    <div class="sec">توصية سريعة</div>
+    <div class="rec"><div><b>الفصل</b>${esc(p.rec.bestSeason)}</div><div><b>الوقت</b>${esc(p.rec.bestTime)}</div><div><b>العمر</b>${esc(p.rec.bestAge)}</div></div>
+    <div class="sec">بدائل مقترحة / عطور مشابهة</div>
+    <div class="sim">${sims.length ? sims.map(s => `<button class="btn sm" type="button" data-open="${esc(s.id)}">${esc(s.name)} · ${esc(s.brand)}</button>`).join('') : '<span style="color:var(--muted)">لا توجد اقتراحات بعد.</span>'}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn gold" type="button" id="offersBtn">تحقق من العروض</button>
+      <button class="btn" type="button" data-cmpjump="${esc(p.id)}">أضف للمقارنة</button>
+      <button class="btn" type="button" data-fav="${esc(p.id)}">${state.favs.includes(p.id) ? '♥ في المفضلة' : '♡ أضف للمفضلة'}</button>
+      <button class="btn" type="button" id="imgBtn">رفع صورة</button>${state.imgs[p.id] ? '<button class="btn" type="button" id="imgDel">حذف صورتي</button>' : ''}
+      <input id="imgUp" type="file" accept="image/*" hidden>
+    </div>
+    <small id="imgMsg" style="color:var(--muted)"></small>
+    <div class="offers" id="offers"></div>`;
+  $('ovDetail').classList.add('on');
+  $('dClose').onclick = closeDetail;
+  $('offersBtn').onclick = () => toggleOffers(p);
+  $('imgBtn').onclick = () => $('imgUp').click();
+  $('imgUp').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try{
+      const d = await readImg(f);
+      if (!setImg(p.id, d)){ $('imgMsg').textContent = 'تعذّر حفظ الصورة لأن مساحة التخزين المحلية ممتلئة.'; return; }
+      render(); openDetail(p.id);
+    }catch(err){ $('imgMsg').textContent = 'تعذّر قراءة الملف. اختر صورة بصيغة JPG أو PNG أو WebP.'; }
+  };
+  if ($('imgDel')) $('imgDel').onclick = () => { setImg(p.id, null); render(); openDetail(p.id); };
+}
+function closeDetail(){ $('ovDetail').classList.remove('on'); currentId = null; }
+
+/* ============ العروض: متاجر الملف + روابط بحث حسب الدولة (قابلة للتخصيص) ============ */
+const G_SHOP = {n:'بحث جوجل شوبينغ', u:'https://www.google.com/search?tbm=shop&q={q}'};
+const OFFERS_CONFIG = {
+  MA:{name:'المغرب', cur:'MAD', stores:[G_SHOP]},
+  SA:{name:'السعودية', cur:'SAR', stores:[{n:'أمازون السعودية', u:'https://www.amazon.sa/s?k={q}'}, G_SHOP]},
+  AE:{name:'الإمارات', cur:'AED', stores:[{n:'أمازون الإمارات', u:'https://www.amazon.ae/s?k={q}'}, G_SHOP]},
+  EG:{name:'مصر', cur:'EGP', stores:[{n:'أمازون مصر', u:'https://www.amazon.eg/s?k={q}'}, G_SHOP]},
+  KW:{name:'الكويت', cur:'KWD', stores:[G_SHOP]},
+  QA:{name:'قطر', cur:'QAR', stores:[G_SHOP]},
+  JO:{name:'الأردن', cur:'JOD', stores:[G_SHOP]},
+  DZ:{name:'الجزائر', cur:'DZD', stores:[G_SHOP]},
+  TN:{name:'تونس', cur:'TND', stores:[G_SHOP]},
+  OTHER:{name:'دولة أخرى', cur:'USD', stores:[G_SHOP]}
+};
+function defaultCountry(){
+  const m = Object.entries(OFFERS_CONFIG).find(([k, v]) => v.cur === state.currency);
+  return m ? m[0] : 'OTHER';
+}
+function toggleOffers(p){
+  const box = $('offers');
+  if (box.classList.contains('on')){ box.classList.remove('on'); return; }
+  box.classList.add('on');
+  drawOffers(p, store.get('ra_country', null) || defaultCountry());
+}
+function drawOffers(p, cc){
+  const cfg = OFFERS_CONFIG[cc] || OFFERS_CONFIG.OTHER;
+  const clicks = store.get('ra_clicks', {});
+  const q = encodeURIComponent(p.brand + ' ' + p.name);
+  const partner = p.offers.length
+    ? p.offers.map(o => `<span class="pill">${esc(o.store)} · ${money(o.priceUsd, cfg.cur)}</span>`).join('')
+    : '<small>لا توجد عروض شريكة مسجلة لهذا العطر.</small>';
+  $('offers').innerHTML = `
+    <div class="o-row"><label for="oCountry">الدولة</label>
+      <select id="oCountry" class="fld">${Object.entries(OFFERS_CONFIG).map(([k, v]) => `<option value="${k}" ${k === cc ? 'selected' : ''}>${v.name}</option>`).join('')}</select>
+      <span class="price2" style="margin-inline-start:auto">${priceRange(p, cfg.cur)}</span></div>
+    <div class="o-row">${partner}</div>
+    <div class="o-row">${cfg.stores.map(s => `<a href="${esc(s.u.replace('{q}', q))}" target="_blank" rel="noopener noreferrer">${esc(s.n)}</a>`).join('')}</div>
+    <small>عروض المتاجر الشريكة تجريبية وروابطها غير مفعّلة بعد. نقرات الروابط المسجلة على هذا الجهاز: ${NF.format(clicks.total || 0)}</small>`;
+  $('oCountry').onchange = e => { store.set('ra_country', e.target.value); drawOffers(p, e.target.value); };
+  $('offers').querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    const c = store.get('ra_clicks', {}); c.total = (c.total || 0) + 1;
+    const key = cc + ':' + p.id; c[key] = (c[key] || 0) + 1; store.set('ra_clicks', c);
+  }));
+}
+
+/* ============ المفضلة ============ */
+function toggleFav(id){
+  const i = state.favs.indexOf(id);
+  if (i >= 0) state.favs.splice(i, 1); else state.favs.push(id);
+  store.set('ra_favs', state.favs);
+  render();
+  if (currentId === id) openDetail(id);
+}
+
+/* ============ إضافة عطر يدوياً ============ */
+function fillSel(el, arr, allLabel){
+  el.innerHTML = (allLabel ? `<option value="">${allLabel}</option>` : '') + arr.map(x => `<option>${x}</option>`).join('');
+}
+const selected = el => [...el.selectedOptions].map(o => o.value);
+const split = s => s.split(/[،,]/).map(x => x.trim()).filter(Boolean);
+const clamp = (v, lo, hi, d) => { v = Number(v); return v >= lo && v <= hi ? v : d; };
+async function onAdd(e){
+  e.preventDefault();
+  let min = +$('aMin').value, max = +$('aMax').value;
+  if (min > max) [min, max] = [max, min];
+  const seasons = selected($('aSeason')), occ = selected($('aOcc')), fam = selected($('aFamily'));
+  const p = fixCustom({
+    id:'c' + Date.now(), name:$('aName').value.trim(), brand:$('aBrand').value.trim(), gender:$('aGender').value,
+    family:fam.length ? fam : ['منعش'], seasons:seasons.length ? seasons : ['كل الفصول'], occasions:occ.length ? occ : ['يومي'],
+    ages:[$('aAge').value], priceUsdMin:min, priceUsdMax:max,
+    score:clamp($('aScore').value, 1, 10, 8), longevity:clamp($('aLon').value, 1, 100, 70), sillage:clamp($('aSil').value, 1, 100, 70), value:clamp($('aVal').value, 1, 100, 70),
+    source:$('aSource').value, updated:new Date().toISOString().slice(0, 10),
+    theme:{primary:`hsl(${Math.floor(Math.random() * 360)} 40% 22%)`, accent:'#d4a95a'},
+    top:split($('aTop').value), heart:split($('aHeart').value), base:split($('aBase').value)
+  });
+  const file = $('aImg').files[0];
+  state.custom.push(p); store.set('ra_custom', state.custom);
+  if (file){ try{ setImg(p.id, await readImg(file)); }catch(err){} }
+  $('addForm').reset(); $('ovAdd').classList.remove('on');
+  fillCmpSelects(); render();
+  $('catalog').scrollIntoView();
+}
+
+/* ============ الفلاتر والأحداث ============ */
+function resetFilters(){
+  state.filters = {q:'',season:'',occ:'',fam:'',age:'',gender:'',tier:'',pMin:0,pMax:400,fav:false};
+  for (const id of ['q','fSeason','fOccasion','fFamily','fAge','fGender','fTier']) $(id).value = '';
+  $('pMin').value = 0; $('pMax').value = 400; $('favOnly').checked = false;
+  render();
+}
+function bind(){
+  $('currency').innerHTML = CURRENCIES.map(c => `<option value="${c[0]}">${c[1]} (${c[0]})</option>`).join('');
+  if (!CURRENCIES.some(c => c[0] === state.currency)) state.currency = 'USD';
+  $('currency').value = state.currency;
+  $('currency').onchange = e => { state.currency = e.target.value; store.set('ra_currency', state.currency); render(); if (currentId) openDetail(currentId); };
+  $('refreshRates').onclick = () => loadRates(true);
+  fillSel($('fSeason'), SEASONS, 'كل الفصول والمواسم'); fillSel($('fOccasion'), OCCASIONS, 'كل المناسبات');
+  fillSel($('fFamily'), FAMILIES, 'كل الاتجاهات'); fillSel($('fAge'), AGES, 'كل الأعمار');
+  fillSel($('fGender'), GENDERS, 'الكل'); fillSel($('fTier'), TIERS, 'كل المستويات');
+  fillSel($('aGender'), GENDERS); fillSel($('aFamily'), FAMILIES); fillSel($('aSeason'), SEASONS); fillSel($('aOcc'), OCCASIONS); fillSel($('aAge'), AGES);
+  const f = state.filters;
+  $('q').oninput = e => { f.q = e.target.value; render(); };
+  const sel = {fSeason:'season', fOccasion:'occ', fFamily:'fam', fAge:'age', fGender:'gender', fTier:'tier'};
+  for (const [id, k] of Object.entries(sel)) $(id).onchange = e => { f[k] = e.target.value; render(); };
+  $('favOnly').onchange = e => { f.fav = e.target.checked; render(); };
+  $('pMin').oninput = e => { f.pMin = Math.min(+e.target.value, f.pMax); e.target.value = f.pMin; render(); };
+  $('pMax').oninput = e => { f.pMax = Math.max(+e.target.value, f.pMin); e.target.value = f.pMax; render(); };
+  $('resetBtn').onclick = resetFilters;
+  $('addBtn').onclick = () => $('ovAdd').classList.add('on');
+  $('addClose').onclick = () => $('ovAdd').classList.remove('on');
+  $('addForm').onsubmit = onAdd;
+  $('cmpA').onchange = e => { state.cmp[0] = e.target.value; store.set('ra_cmp2', state.cmp); renderCompare(); };
+  $('cmpB').onchange = e => { state.cmp[1] = e.target.value; store.set('ra_cmp2', state.cmp); renderCompare(); };
+  for (const ov of ['ovDetail', 'ovAdd']) $(ov).addEventListener('click', e => { if (e.target.id === ov) $(ov).classList.remove('on'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeDetail(); $('ovAdd').classList.remove('on'); } });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open],[data-fav],[data-cmp],[data-cmpjump],[data-vibe]'); if (!t) return;
+    if (t.dataset.open) openDetail(t.dataset.open);
+    else if (t.dataset.fav) toggleFav(t.dataset.fav);
+    else if (t.dataset.cmp) addToCompare(t.dataset.cmp, true);
+    else if (t.dataset.cmpjump) addToCompare(t.dataset.cmpjump, true);
+    else if (t.dataset.vibe){ f.fam = t.dataset.vibe; $('fFamily').value = f.fam; render(); $('catalog').scrollIntoView(); }
+  });
+}
+function hero(){
+  $('quickChips').innerHTML = FAMILIES.map(v => `<button class="btn sm" type="button" data-vibe="${v}">${v}</button>`).join(' ');
+  $('stCur').textContent = NF.format(CURRENCIES.length); $('stFam').textContent = NF.format(FAMILIES.length);
+  $('dataDate').textContent = RAW.meta.lastUpdatedApprox;
+  $('showcase').innerHTML = BASE.slice(0, 4).map(bottle).join('');
+}
+
+/* ============ تحليل الشخصية وترشيح العطر ============ */
+const BUD_LABELS = {60:'اقتصادية', 160:'متوسطة', 400:'عالية'};
+const QUIZ = [
+  {k:'gender', q:'لمن العطر؟', o:[['رجالي','رجالي'],['نسائي','نسائي'],['any','لا يهم']]},
+  {k:'age', q:'ما فئتك العمرية؟', o:[['18–25','18–25 سنة'],['25–40','25–40 سنة'],['+40','أكثر من 40 سنة']]},
+  {k:'nature', q:'أي وصف يشبهك أكثر؟', o:[['calm','هادئ ومنظّم'],['social','اجتماعي ومرح'],['elegant','أنيق وراقٍ'],['bold','جريء ومغامر']]},
+  {k:'day', q:'ما طبيعة يومك المعتاد؟', o:[['عمل','مكتب وعمل'],['يومي','دراسة وخروج يومي'],['رياضي','نشاط ورياضة'],['سهرات','سهرات ومناسبات']]},
+  {k:'season', q:'ما فصلك المفضل؟', o:[['ربيع','الربيع'],['صيف','الصيف'],['خريف','الخريف'],['شتاء','الشتاء']]},
+  {k:'scent', q:'أي رائحة تجذبك أكثر؟', o:[['منعش','منعشة ونظيفة'],['حمضي','حمضية لاذعة'],['خشبي','خشبية عميقة'],['زهري','زهرية ناعمة'],['غورماند','حلوة ودافئة'],['شرقي','شرقية وتوابل']]},
+  {k:'presence', q:'كم تريد أن يلفت عطرك الانتباه؟', o:[['low','هادئ وقريب من الجلد'],['mid','حضور متوسط'],['high','قوي وملفت']]},
+  {k:'budget', q:'ما ميزانيتك للعطر؟', o:[['60','اقتصادية'],['160','متوسطة'],['400','عالية'],['0','مفتوحة']]}
+];
+const PROFILES = {
+  calm:{t:'الهادئ المنظّم', d:'تحب الثقة الهادئة والتفاصيل المرتبة. تناسبك عطور نظيفة متزنة لا تصرخ.', fam:['خشبي','منعش'], occ:['عمل','رسمي']},
+  social:{t:'الاجتماعي المرح', d:'حضورك يسبقك وتحب اللقاءات. تناسبك عطور حيوية ودافئة يتذكرها من حولك.', fam:['غورماند','حمضي','منعش'], occ:['سهرات','يومي']},
+  elegant:{t:'الأنيق الراقي', d:'تهتم بالذوق والتفاصيل الفاخرة. تناسبك عطور مصقولة بهوية واضحة.', fam:['زهري','خشبي'], occ:['رسمي','سهرات']},
+  bold:{t:'الجريء المغامر', d:'تحب أن تترك أثراً وتجرّب الجديد. تناسبك عطور غنية وقوية.', fam:['شرقي','غورماند'], occ:['سهرات']}
+};
+const PRES_LABEL = {low:'هادئ', mid:'متوسط', high:'قوي'};
+const QMAX = 19.5;
+const band = s => s <= 76 ? 'low' : s <= 85 ? 'mid' : 'high';
+function buildQuiz(){
+  $('quizForm').innerHTML = QUIZ.map((x, i) => `<fieldset class="qq"><legend>${i + 1}. ${x.q}</legend><div class="opts">${
+    x.o.map(([v, l]) => `<label class="opt"><input type="radio" name="q_${x.k}" value="${esc(v)}"><span ${x.k === 'budget' && BUD_LABELS[v] ? `data-bud="${v}"` : ''}>${l}</span></label>`).join('')
+  }</div></fieldset>`).join('') +
+  `<div class="chips"><span class="count" id="quizMsg" role="status"></span><button class="btn sm" type="reset">مسح الإجابات</button><button class="btn gold" type="submit">حلّل شخصيتي</button></div>`;
+  $('quizForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData($('quizForm')), ans = {};
+    for (let i = 0; i < QUIZ.length; i++){
+      const v = fd.get('q_' + QUIZ[i].k);
+      if (!v){ $('quizMsg').textContent = `أجب عن السؤال ${i + 1} أولاً.`; $('quizForm').querySelectorAll('fieldset')[i].scrollIntoView({block:'center'}); return; }
+      ans[QUIZ[i].k] = v;
+    }
+    $('quizMsg').textContent = '';
+    state.quizAns = ans; renderQuizResult();
+    $('quizOut').scrollIntoView();
+  };
+  $('quizForm').onreset = () => { state.quizAns = null; $('quizOut').innerHTML = ''; $('quizMsg').textContent = ''; };
+}
+function updateQuizLabels(){
+  document.querySelectorAll('[data-bud]').forEach(s => { s.textContent = `${BUD_LABELS[s.dataset.bud]} (حتى ${money(+s.dataset.bud)})`; });
+}
+function scorePerfume(p, a){
+  const pr = PROFILES[a.nature], why = []; let s = 0;
+  if (a.gender !== 'any'){ if (p.gender !== a.gender && p.gender !== 'يونيسكس') return null; if (p.gender === a.gender) s += 1; }
+  if (p.ages.includes(a.age) || p.ages.includes('للجميع')){ s += 2; why.push('مناسب لفئتك العمرية'); }
+  if (p.occasions.includes(a.day)){ s += 3; why.push(`مناسب لحياتك اليومية (${a.day})`); }
+  if (p.seasons.includes(a.season)){ s += 2; why.push(`يناسب فصل ${a.season}`); }
+  else if (p.seasons.includes('كل الفصول')){ s += 1; why.push('يناسب كل الفصول'); }
+  if (p.family.includes(a.scent)){ s += 4; why.push(`اتجاهه ${a.scent} كما تحب`); }
+  if (p.family.some(f => pr.fam.includes(f))){ s += 1.5; why.push('ينسجم مع طابع شخصيتك'); }
+  if (p.occasions.some(o => pr.occ.includes(o))) s += 1;
+  const b = band(p.sillage);
+  if (b === a.presence){ s += 2; why.push('حضوره بالمستوى الذي تريده'); } else if (b === 'mid' || a.presence === 'mid') s += 1;
+  const thr = +a.budget;
+  if (thr === 0) s += 1; else if (p.priceUsdMin <= thr){ s += 2; why.push('ضمن ميزانيتك'); } else s -= 3;
+  s += p.score / 10;
+  return {p, s, why};
+}
+function renderQuizResult(){
+  const a = state.quizAns, out = $('quizOut');
+  if (!a){ out.innerHTML = ''; return; }
+  const pr = PROFILES[a.nature];
+  const top = all().map(p => scorePerfume(p, a)).filter(Boolean).sort((x, y) => y.s - x.s).slice(0, 3);
+  const chips = [`اتجاهك المفضل: ${a.scent}`, `الحضور: ${PRES_LABEL[a.presence]}`, `فصلك: ${a.season}`, `يومك: ${a.day}`];
+  out.innerHTML = `<div class="prof"><h3>شخصيتك: ${pr.t}</h3><p>${pr.d}</p><div class="tags">${chips.map(c => `<span class="tag gold">${esc(c)}</span>`).join('')}</div></div>
+  <div class="qlist">${top.length ? top.map((r, i) => {
+    const pct = Math.max(5, Math.min(99, Math.round(r.s / QMAX * 100))), p = r.p;
+    return `<article class="qres"><div class="qa">${art(p)}</div><div>
+      <h3>${i + 1}. ${esc(p.name)}</h3><div class="brand2" style="color:var(--muted);font-size:.88rem">${esc(p.brand)} · ${esc(p.gender)}</div>
+      <div class="match"><div class="tr"><i style="width:${pct}%"></i></div><b>${pct}% توافق</b></div>
+      <ul>${r.why.slice(0, 4).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+      <div class="price2">${priceRange(p)}</div>
+      <div class="acts"><button class="btn sm gold" type="button" data-open="${esc(p.id)}">التفاصيل</button><button class="btn sm" type="button" data-cmp="${esc(p.id)}">قارن</button><button class="btn sm" type="button" data-fav="${esc(p.id)}">${state.favs.includes(p.id) ? '♥' : '♡'} مفضلة</button></div>
+    </div></article>`; }).join('') : '<div class="empty"><h3>لا توجد نتيجة مطابقة</h3><div>جرّب ميزانية أعلى أو اختر «لا يهم» في الفئة.</div></div>'}</div>
+  <p style="color:var(--muted);font-size:.82rem">نسبة التوافق تقديرية، وتعتمد على بيانات الدليل التجريبية.</p>`;
+}
+
+/* ============ البدء ============ */
+bind(); hero(); buildQuiz(); fillCmpSelects(); render(); loadRates(false);
+</script>
+</body>
+</html>
