@@ -1239,6 +1239,54 @@ function normalizeScento(p){
     description:p.description || ''
   };
 }
+function normalizeCurated(p){
+  const text = `${p.name} ${p.description}`.toLowerCase();
+  let family = 'gourmand';
+  if (/sauvage|eros|club de nuit|bleu|aqua|fresh|فريش|نقي/.test(text)) family = 'fresh';
+  else if (/terre|wood|خشبي|spicebomb|extreme|le male|code/.test(text)) family = 'oriental';
+  else if (/dior|blooming|libre|paradoxe|belle|good girl|زهري|romanti/.test(text)) family = 'floral';
+  else if (/yara|khamrah|asad|9pm|حلو|فانيليا|قرفة|قهوة/.test(text)) family = 'gourmand';
+  const isWomen = p.category.startsWith('عيالات');
+  const isAffordable = p.category.includes('رخاس');
+  const isNight = /ليل|سهر|برد|شتاء|قوي|كثيف/.test(p.description);
+  const isFresh = /صيف|فريش|منعش|نهار/.test(p.description);
+  const seasons = isNight ? ['شتاء','خريف'] : isFresh ? ['صيف','ربيع'] : ['كل الفصول'];
+  return {
+    id:p.id,
+    name:p.name,
+    brand:p.brand,
+    gender:isWomen ? 'نسائي' : 'رجالي',
+    family:[tr(MAP.vibe, family)],
+    seasons,
+    occasions:isNight ? ['سهرات','رسمي'] : ['يومي','عمل','سهرات'],
+    ages:['18–25','25–40','+40','للجميع'],
+    tier:isAffordable ? 'متوسط' : 'فاخر',
+    priceUsdMin:isAffordable ? 30 : 95,
+    priceUsdMax:isAffordable ? 70 : 220,
+    score:isAffordable ? 86 : 91,
+    longevity:isNight ? 90 : 75,
+    sillage:isNight ? 85 : 70,
+    value:isAffordable ? 92 : 78,
+    source:'community',
+    updated:RAW.meta.lastUpdatedApprox,
+    theme:isWomen
+      ? {primary:'#4a2029',accent:'#d9a0a8'}
+      : isAffordable
+        ? {primary:'#3d2d18',accent:'#c9a45a'}
+        : {primary:'#241e18',accent:'#d4a95a'},
+    top:[p.description],
+    heart:[p.category],
+    base:['مزيج فاخر'],
+    rec:{
+      bestSeason:seasons.join('، '),
+      bestTime:isNight ? 'مساء وسهرات' : 'نهار ومساء',
+      bestAge:'مناسب لكل الأعمار'
+    },
+    similar:[],
+    offers:[],
+    image:p.image || ''
+  };
+}
 function tierOf(max){ return max < 70 ? 'اقتصادي' : max < 160 ? 'متوسط' : 'فاخر'; }
 function fixCustom(c){
   c.theme = c.theme || {primary:`hsl(${c.hue || 40} 40% 20%)`, accent:'#d4a95a'};
@@ -1418,6 +1466,7 @@ function safeImageUrl(value){
   const v = String(value || '').trim();
   if (!v) return '';
   if (/^https?:\/\//i.test(v) || /^data:image\/(?:png|jpeg|webp);base64,/i.test(v)) return v;
+  if (/^[\w.-]+\/[\w./-]+\.(?:png|jpe?g|webp)$/i.test(v)) return v;
   return '';
 }
 function setImg(id, data){
@@ -1788,6 +1837,17 @@ function renderQuizResult(){
 
 /* ============ البدء ============ */
 async function loadScentoLibrary(){
+  try{
+    const r = await fetch('data/curated-perfumes.json', {cache:'no-store'});
+    if (r.ok){
+      const rows = await r.json();
+      const existing = new Set(BASE.map(p => p.id));
+      const curatedRows = rows.map(normalizeCurated).filter(p => !existing.has(p.id));
+      BASE = curatedRows.concat(BASE);
+    }
+  }catch(e){
+    console.warn(e);
+  }
   try{
     const r = await fetch('data/scento-perfumes.json', {cache:'no-store'});
     if (!r.ok) throw new Error('تعذّر تحميل مكتبة العطور');
