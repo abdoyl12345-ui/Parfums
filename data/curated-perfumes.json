@@ -3,160 +3,260 @@
     "id": "dior-sauvage-edp",
     "name": "Dior Sauvage EDP",
     "brand": "Dior",
-    "category": "رجال - لوكس",
-    "description": "هو رقم 1 فالمغرب، فريش و نقي",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "هو رقم 1 فالمغرب، فريش و نقي",
+    "notes": {
+      "top": ["برغموت كالابريا"],
+      "heart": ["فلفل سيتشوان", "لافندر", "يانسون نجمي", "جوزة الطيب"],
+      "base": ["أمبروكسان", "فانيليا"]
+    },
     "image": "images/dior-sauvage-edp.webp"
   },
   {
     "id": "bleu-de-chanel-edp",
     "name": "Bleu de Chanel EDP",
     "brand": "Chanel",
-    "category": "رجال - لوكس",
-    "description": "كلاسيك، ديال كلشي، خدمة و خرجات",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "كلاسيك، ديال كلشي، خدمة و خرجات",
+    "notes": {
+      "top": ["ليمون", "برغموت", "جريب فروت", "نعناع", "فلفل وردي"],
+      "heart": ["زنجبيل", "جوزة الطيب", "ياسمين"],
+      "base": ["بخور", "خشب الأرز", "خشب الصندل", "باتشولي", "لابدانوم"]
+    },
     "image": "images/bleu-de-chanel-edp.webp"
   },
   {
     "id": "ysl-y-le-parfum",
     "name": "YSL Y Le Parfum",
     "brand": "Yves Saint Laurent",
-    "category": "رجال - لوكس",
-    "description": "قوي و نقي",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "قوي و نقي",
+    "notes": {
+      "top": ["تفاح", "جريب فروت", "زنجبيل"],
+      "heart": ["مريمية", "إبرة الراعي", "لافندر"],
+      "base": ["حبوب التونكا", "خشب الأرز", "لبان", "باتشولي"]
+    },
     "image": "images/ysl-y-le-parfum.webp"
   },
   {
     "id": "stronger-with-you-intensely",
     "name": "Stronger With You Intensely",
     "brand": "Emporio Armani",
-    "category": "رجال - لوكس",
-    "description": "حلو، فانيليا و قهوة، ديال الليل بزاف",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "حلو، فانيليا و قهوة، ديال الليل بزاف",
+    "notes": {
+      "top": ["فلفل وردي", "عرعر", "بنفسج"],
+      "heart": ["كراميل", "قرفة", "لافندر", "مريمية"],
+      "base": ["فانيليا", "حبوب التونكا", "جلد سويدي", "خشب العنبر"]
+    },
     "image": "images/stronger-with-you-intensely.webp"
   },
   {
     "id": "1-million",
     "name": "1 Million",
     "brand": "Paco Rabanne",
-    "category": "رجال - لوكس",
-    "description": "معروف من شحال هادي، حلو و كيبان",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "معروف من شحال هادي، حلو و كيبان",
+    "notes": {
+      "top": ["يوسفي أحمر", "جريب فروت", "نعناع"],
+      "heart": ["ورد", "قرفة", "توابل"],
+      "base": ["جلد", "عنبر", "باتشولي هندي", "أخشاب"]
+    },
     "image": "images/1-million.webp"
   },
   {
     "id": "le-male-elixir",
     "name": "Le Male Elixir",
     "brand": "Jean Paul Gaultier",
-    "category": "رجال - لوكس",
-    "description": "حلو و قوي، كيشد بزاف",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "حلو و قوي، كيشد بزاف",
+    "notes": {
+      "top": ["لافندر", "نعناع"],
+      "heart": ["فانيليا", "حبوب التونكا", "بنزوين"],
+      "base": ["عسل", "تبغ"]
+    },
     "image": "images/le-male-elixir.webp"
   },
   {
     "id": "armani-code-parfum",
     "name": "Armani Code Parfum",
     "brand": "Giorgio Armani",
-    "category": "رجال - لوكس",
-    "description": "نقي و رجولي",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "نقي و رجولي",
+    "notes": {
+      "top": ["برغموت", "مريمية"],
+      "heart": ["سوسن", "حبوب التونكا"],
+      "base": ["خشب الأرز"]
+    },
     "image": "images/armani-code-parfum.webp"
   },
   {
     "id": "spicebomb-extreme",
     "name": "Spicebomb Extreme",
     "brand": "Viktor&Rolf",
-    "category": "رجال - لوكس",
-    "description": "قوي، تبغ و فانيليا، ديال البرد",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "قوي، تبغ و فانيليا، ديال البرد",
+    "notes": {
+      "top": ["فلفل أسود", "كمون"],
+      "heart": ["قرفة", "زعفران"],
+      "base": ["تبغ", "فانيليا", "بونبون بوربون"]
+    },
     "image": "images/spicebomb-extreme.webp"
   },
   {
     "id": "terre-dhermes",
     "name": "Terre d'Hermès",
     "brand": "Hermès",
-    "category": "رجال - لوكس",
-    "description": "خشبي نقي، ديال الناس الكبار شوية",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "خشبي نقي، ديال الناس الكبار شوية",
+    "notes": {
+      "top": ["برتقال", "جريب فروت"],
+      "heart": ["فلفل", "إبرة الراعي"],
+      "base": ["نجيل الهند", "خشب الأرز", "باتشولي", "بنزوين"]
+    },
     "image": "images/terre-dhermes.webp"
   },
   {
     "id": "versace-eros",
     "name": "Versace Eros",
     "brand": "Versace",
-    "category": "رجال - لوكس",
-    "description": "فريش و حلو، ديال الصيف",
+    "category": "رجالي · فاخر",
+    "darijaSummary": "فريش و حلو، ديال الصيف",
+    "notes": {
+      "top": ["نعناع", "تفاح أخضر", "ليمون"],
+      "heart": ["حبوب التونكا", "أمبروكسان", "إبرة الراعي"],
+      "base": ["فانيليا", "نجيل الهند", "طحلب السنديان", "خشب الأرز"]
+    },
     "image": "images/versace-eros.webp"
   },
   {
     "id": "ysl-libre",
     "name": "YSL Libre",
     "brand": "Yves Saint Laurent",
-    "category": "عيالات - لوكس",
-    "description": "هو الأكثر بحثا فالمغرب عند العيالات",
+    "category": "نسائي · فاخر",
+    "darijaSummary": "هو الأكثر بحثا فالمغرب عند العيالات",
+    "notes": {
+      "top": ["لافندر", "يوسفي", "كشمش أسود", "بيتيغرين"],
+      "heart": ["زهر البرتقال", "ياسمين", "لافندر"],
+      "base": ["فانيليا مدغشقر", "عنبر", "خشب الأرز", "مسك"]
+    },
     "image": "images/ysl-libre.webp"
   },
   {
     "id": "lancome-la-vie-est-belle",
     "name": "Lancôme La Vie Est Belle",
     "brand": "Lancôme",
-    "category": "عيالات - لوكس",
-    "description": "حلو، فانيليا، كيعشقوه بزاف",
+    "category": "نسائي · فاخر",
+    "darijaSummary": "حلو، فانيليا، كيعشقوه بزاف",
+    "notes": {
+      "top": ["كشمش أسود", "إجاص"],
+      "heart": ["سوسن", "ياسمين", "زهر البرتقال"],
+      "base": ["برالين", "فانيليا", "باتشولي", "حبوب التونكا"]
+    },
     "image": "images/lancome-la-vie-est-belle.webp"
   },
   {
     "id": "prada-paradoxe",
     "name": "Prada Paradoxe",
     "brand": "Prada",
-    "category": "عيالات - لوكس",
-    "description": "حلو و نقي، ضارب دابا",
+    "category": "نسائي · فاخر",
+    "darijaSummary": "حلو و نقي، ضارب دابا",
+    "notes": {
+      "top": ["إجاص", "يوسفي", "برغموت"],
+      "heart": ["زهر البرتقال", "ياسمين", "نيرولي"],
+      "base": ["فانيليا", "عنبر", "مسك أبيض", "بنزوين"]
+    },
     "image": "images/prada-paradoxe.webp"
   },
   {
     "id": "miss-dior-blooming-bouquet",
     "name": "Miss Dior Blooming Bouquet",
     "brand": "Dior",
-    "category": "عيالات - لوكس",
-    "description": "خفيف و رومانسي، ديال النهار",
+    "category": "نسائي · فاخر",
+    "darijaSummary": "خفيف و رومانسي، ديال النهار",
+    "notes": {
+      "top": ["برغموت"],
+      "heart": ["فاوانيا", "ورد دمشقي"],
+      "base": ["مسك أبيض"]
+    },
     "image": "images/miss-dior-blooming-bouquet.webp"
   },
   {
     "id": "good-girl-carolina-herrera",
     "name": "Good Girl Carolina Herrera",
     "brand": "Carolina Herrera",
-    "category": "عيالات - لوكس",
-    "description": "ديال السهرات",
+    "category": "نسائي · فاخر",
+    "darijaSummary": "ديال السهرات",
+    "notes": {
+      "top": ["لوز", "قهوة"],
+      "heart": ["ياسمين سامباك", "مسك الروم"],
+      "base": ["كاكاو", "حبوب التونكا"]
+    },
     "image": "images/good-girl-carolina-herrera.webp"
   },
   {
     "id": "lattafa-asad",
     "name": "Lattafa Asad",
     "brand": "Lattafa",
-    "category": "عربيين - رخاس",
-    "description": "كوبي ديال Sauvage ولكن أحلى و أرخص، كيشد بزاف",
+    "category": "رجالي · اقتصادي",
+    "darijaSummary": "كوبي ديال Sauvage ولكن أحلى و أرخص، كيشد بزاف",
+    "notes": {
+      "top": ["فلفل أسود", "أناناس", "تبغ"],
+      "heart": ["قهوة", "باتشولي", "سوسن"],
+      "base": ["فانيليا", "عنبر", "أخشاب جافة", "بنزوين", "لابدانوم"]
+    },
     "image": "images/lattafa-asad.webp"
   },
   {
     "id": "lattafa-khamrah",
     "name": "Lattafa Khamrah",
     "brand": "Lattafa",
-    "category": "عربيين - رخاس",
-    "description": "حلو، قرفة و قهوة، ديال البرد",
+    "category": "رجالي · اقتصادي",
+    "darijaSummary": "حلو، قرفة و قهوة، ديال البرد",
+    "notes": {
+      "top": ["قرفة", "جوزة الطيب", "برغموت"],
+      "heart": ["تمر", "برالين", "مسك الروم"],
+      "base": ["فانيليا", "حبوب التونكا", "بنزوين", "مر", "أخشاب العنبر"]
+    },
     "image": "images/lattafa-khamrah.webp"
   },
   {
     "id": "lattafa-yara",
     "name": "Lattafa Yara",
     "brand": "Lattafa",
-    "category": "عربيين - رخاس",
-    "description": "هو رقم 1 عند البنات دابا فالمغرب، حلو و فراولة",
+    "category": "نسائي · اقتصادي",
+    "darijaSummary": "هو رقم 1 عند البنات دابا فالمغرب، حلو و فراولة",
+    "notes": {
+      "top": ["يوسفي", "هيليوتروب", "أوركيد"],
+      "heart": ["فواكه استوائية", "أكورد غورماند"],
+      "base": ["فانيليا", "مسك", "خشب الصندل"]
+    },
     "image": "images/lattafa-yara.webp"
   },
   {
     "id": "afnan-9pm",
     "name": "Afnan 9PM",
     "brand": "Afnan",
-    "category": "عربيين - رخاس",
-    "description": "حلو، تفاح و فانيليا، كيسولوك عليه",
+    "category": "رجالي · اقتصادي",
+    "darijaSummary": "حلو، تفاح و فانيليا، كيسولوك عليه",
+    "notes": {
+      "top": ["تفاح", "قرفة", "لافندر", "برغموت"],
+      "heart": ["زهر البرتقال", "زنبق الوادي"],
+      "base": ["فانيليا", "حبوب التونكا", "عنبر", "باتشولي"]
+    },
     "image": "images/afnan-9pm.webp"
   },
   {
     "id": "armaf-club-de-nuit-intense-man",
     "name": "Armaf Club de Nuit Intense Man",
     "brand": "Armaf",
-    "category": "عربيين - رخاس",
-    "description": "كوبي ديال Aventus، فريش و فخم",
+    "category": "رجالي · اقتصادي",
+    "darijaSummary": "كوبي ديال Aventus، فريش و فخم",
+    "notes": {
+      "top": ["ليمون", "أناناس", "برغموت", "كشمش أسود", "تفاح"],
+      "heart": ["بتولا", "ياسمين", "ورد"],
+      "base": ["مسك", "عنبر", "باتشولي", "فانيليا", "طحلب السنديان"]
+    },
     "image": "images/armaf-club-de-nuit-intense-man.webp"
   }
 ]
