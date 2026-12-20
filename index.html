@@ -1268,6 +1268,7 @@ const state = {
   imgs:store.get('ra_imgs', {}),
   quizAns:null,
   cmp:store.get('ra_cmp2', [BASE[0].id, BASE[1].id]),
+  visibleLimit:24,
   filters:{q:'',season:'',occ:'',fam:'',age:'',gender:'',tier:'',pMin:0,pMax:400,fav:false}
 };
 const all = () => BASE.concat(state.custom);
@@ -1459,9 +1460,12 @@ function cardHtml(p){
 function render(){
   const list = all().filter(matches);
   $('count').textContent = `${NF.format(list.length)} من ${NF.format(all().length)} عطراً`;
-  $('grid').innerHTML = list.length ? list.map(cardHtml).join('') :
+  const visible = list.slice(0, state.visibleLimit);
+  $('grid').innerHTML = visible.length ? visible.map(cardHtml).join('') +
+    (list.length > visible.length ? `<div class="load-more" style="grid-column:1/-1;text-align:center;padding:12px"><button class="btn gold" type="button" id="loadMore">عرض المزيد (${NF.format(list.length - visible.length)})</button></div>` : '') :
     `<div class="empty" style="grid-column:1/-1"><h3>لا توجد عطور مطابقة</h3><div>جرّب توسيع نطاق السعر أو إزالة بعض الفلاتر.</div><button class="btn gold" type="button" id="emptyReset">إعادة ضبط الفلاتر</button></div>`;
   const eb = $('emptyReset'); if (eb) eb.onclick = resetFilters;
+  const lb = $('loadMore'); if (lb) lb.onclick = () => { state.visibleLimit += 24; render(); };
   const c = curInfo(state.currency), f = state.filters;
   $('priceLbl').textContent = `نطاق السعر: ${fmt(conv(f.pMin))} – ${fmt(conv(f.pMax))} ${c[2]}` + (f.pMax >= 400 ? ' أو أكثر' : '');
   $('stPerf').textContent = NF.format(all().length);
@@ -1647,6 +1651,7 @@ async function onAdd(e){
 /* ============ الفلاتر والأحداث ============ */
 function resetFilters(){
   state.filters = {q:'',season:'',occ:'',fam:'',age:'',gender:'',tier:'',pMin:0,pMax:400,fav:false};
+  state.visibleLimit = 24;
   for (const id of ['q','fSeason','fOccasion','fFamily','fAge','fGender','fTier']) $(id).value = '';
   $('pMin').value = 0; $('pMax').value = 400; $('favOnly').checked = false;
   render();
@@ -1662,12 +1667,12 @@ function bind(){
   fillSel($('fGender'), GENDERS, 'الكل'); fillSel($('fTier'), TIERS, 'كل المستويات');
   fillSel($('aGender'), GENDERS); fillSel($('aFamily'), FAMILIES); fillSel($('aSeason'), SEASONS); fillSel($('aOcc'), OCCASIONS); fillSel($('aAge'), AGES);
   const f = state.filters;
-  $('q').oninput = e => { f.q = e.target.value; render(); };
+  $('q').oninput = e => { f.q = e.target.value; state.visibleLimit = 24; render(); };
   const sel = {fSeason:'season', fOccasion:'occ', fFamily:'fam', fAge:'age', fGender:'gender', fTier:'tier'};
-  for (const [id, k] of Object.entries(sel)) $(id).onchange = e => { f[k] = e.target.value; render(); };
-  $('favOnly').onchange = e => { f.fav = e.target.checked; render(); };
-  $('pMin').oninput = e => { f.pMin = Math.min(+e.target.value, f.pMax); e.target.value = f.pMin; render(); };
-  $('pMax').oninput = e => { f.pMax = Math.max(+e.target.value, f.pMin); e.target.value = f.pMax; render(); };
+  for (const [id, k] of Object.entries(sel)) $(id).onchange = e => { f[k] = e.target.value; state.visibleLimit = 24; render(); };
+  $('favOnly').onchange = e => { f.fav = e.target.checked; state.visibleLimit = 24; render(); };
+  $('pMin').oninput = e => { f.pMin = Math.min(+e.target.value, f.pMax); e.target.value = f.pMin; state.visibleLimit = 24; render(); };
+  $('pMax').oninput = e => { f.pMax = Math.max(+e.target.value, f.pMin); e.target.value = f.pMax; state.visibleLimit = 24; render(); };
   $('resetBtn').onclick = resetFilters;
   $('addBtn').onclick = () => $('ovAdd').classList.add('on');
   $('addClose').onclick = () => $('ovAdd').classList.remove('on');
