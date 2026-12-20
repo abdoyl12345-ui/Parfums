@@ -354,6 +354,7 @@ footer.site a{text-decoration:none}
       <label>المكونات العليا (مفصولة بفاصلة)<input id="aTop" class="fld" placeholder="برغموت، ليمون"></label>
       <label>مكونات القلب<input id="aHeart" class="fld" placeholder="ياسمين، لافندر"></label>
       <label>مكونات القاعدة<input id="aBase" class="fld" placeholder="مسك، عنبر"></label>
+      <label>رابط الصورة (اختياري)<input id="aImageUrl" class="fld" type="url" placeholder="https://example.com/perfume.jpg"></label>
       <label>صورة العطر (اختياري)<input id="aImg" class="fld" type="file" accept="image/*"></label>
       <button class="btn gold" type="submit">حفظ العطر</button>
     </form>
@@ -1381,7 +1382,7 @@ function bottle(p){
   <rect x="${cx}" y="${cy + ch - 4}" width="${cw}" height="2" fill="#00000040"/></svg>`;
 }
 function art(p){
-  const src = state.imgs[p.id] || p.image;
+  const src = state.imgs[p.id] || safeImageUrl(p.image);
   return src ? `<img src="${esc(src)}" alt="${esc(p.name)}" data-fb="${esc(p.id)}" loading="lazy">` : bottle(p);
 }
 document.addEventListener('error', e => {
@@ -1400,16 +1401,22 @@ function readImg(file){
       const im = new Image();
       im.onerror = () => rej(new Error('img'));
       im.onload = () => {
-        const s = Math.min(1, 480 / Math.max(im.width, im.height));
+        const s = Math.min(1, 420 / Math.max(im.width, im.height));
         const cv = document.createElement('canvas'); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
         const cx = cv.getContext('2d'); cx.fillStyle = '#f3ebdd'; cx.fillRect(0, 0, cv.width, cv.height);
         cx.drawImage(im, 0, 0, cv.width, cv.height);
-        res(cv.toDataURL('image/jpeg', .82));
+        res(cv.toDataURL('image/jpeg', .78));
       };
       im.src = fr.result;
     };
     fr.readAsDataURL(file);
   });
+}
+function safeImageUrl(value){
+  const v = String(value || '').trim();
+  if (!v) return '';
+  if (/^https?:\/\//i.test(v) || /^data:image\/(?:png|jpeg|webp);base64,/i.test(v)) return v;
+  return '';
 }
 function setImg(id, data){
   const prev = state.imgs[id];
@@ -1638,7 +1645,8 @@ async function onAdd(e){
     score:clamp($('aScore').value, 1, 10, 8), longevity:clamp($('aLon').value, 1, 100, 70), sillage:clamp($('aSil').value, 1, 100, 70), value:clamp($('aVal').value, 1, 100, 70),
     source:$('aSource').value, updated:new Date().toISOString().slice(0, 10),
     theme:{primary:`hsl(${Math.floor(Math.random() * 360)} 40% 22%)`, accent:'#d4a95a'},
-    top:split($('aTop').value), heart:split($('aHeart').value), base:split($('aBase').value)
+    top:split($('aTop').value), heart:split($('aHeart').value), base:split($('aBase').value),
+    image:safeImageUrl($('aImageUrl').value)
   });
   const file = $('aImg').files[0];
   state.custom.push(p); store.set('ra_custom', state.custom);
