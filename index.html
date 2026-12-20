@@ -281,7 +281,9 @@ footer.site a{text-decoration:none}
   </div>
 </section>
 </main>
-<footer class="site"><div class="wrap in"><span>نفحات · بيانات تجريبية تقريبية، آخر تحديث للبيانات: <span id="dataDate"></span></span><a href="#top">العودة للأعلى ↑</a></div></footer>
+<footer class="site"><div class="wrap in"><span>نفحات · بيانات تجريبية تقريبية، آخر تحديث للبيانات: <span id="dataDate"></span> · بيانات العطور المفتوحة:
+<a href="https://www.scento.com/perfume-database" target="_blank" rel="noopener noreferrer">Scento</a> —
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span><a href="#top">العودة للأعلى ↑</a></div></footer>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 12px}
@@ -360,10 +362,12 @@ footer.site a{text-decoration:none}
 
 <script id="perfumes-data" type="application/json">{
  "meta": {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "currencyBase": "USD",
   "lastUpdatedApprox": "2026-12-20",
-  "sourceType": "sample_data",
+  "sourceType": "sample_data_with_open_dataset",
+  "openDataSource": "Scento — https://www.scento.com/perfume-database",
+  "openDataLicense": "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
   "note": "أسعار تقديرية بالدولار قابلة للتحويل تلقائياً إلى العملات العربية عبر جدول أسعار الصرف."
  },
  "perfumes": [
@@ -1206,7 +1210,32 @@ function normalize(p){
     similar:p.alternatives || [], offers:p.offers || [], image:p.image || ''
   };
 }
-const BASE = RAW.perfumes.map(normalize);
+let BASE = RAW.perfumes.map(normalize);
+function normalizeScento(p){
+  const text = [p.family, p.secondary_family, ...(p.character || [])].join(' ').toLowerCase();
+  let family = 'fresh';
+  if (/floral|petal|white bloom|jasmine|rose/.test(text)) family = 'floral';
+  else if (/gourmand|sweet|vanilla|velvet/.test(text)) family = 'gourmand';
+  else if (/woody|wood|oud|earthy|amber|spice|leather|smoke|powder/.test(text)) family = 'oriental';
+  else if (/citrus|citrusy|fresh|green|sunlit|mineral|orchard|salt/.test(text)) family = 'fresh';
+  const seasons = (p.seasons || []).map(s => tr(MAP.season, s)).filter(Boolean);
+  const occasions = (p.times_of_day || []).map(t => t === 'day' ? 'يومي' : t === 'night' || t === 'evening' ? 'سهرات' : '').filter(Boolean);
+  const firstNotes = p.top_notes && p.top_notes.length ? p.top_notes : (p.notes || []).slice(0, 3);
+  return {
+    id:'scento-' + p.id, name:p.name, brand:p.house, gender:'يونيسكس',
+    family:[tr(MAP.vibe, family)], seasons:seasons.length ? seasons : ['كل الفصول'],
+    occasions:[...new Set(occasions.length ? occasions : ['يومي'])], ages:['للجميع'],
+    tier:'متوسط', priceUsdMin:0, priceUsdMax:0, score:0,
+    longevity:0, sillage:0, value:0, source:'open',
+    updated:RAW.meta.lastUpdatedApprox,
+    theme:{primary:'#2b2118', accent:'#d4a95a'},
+    top:firstNotes, heart:p.heart_notes || [], base:p.base_notes || [],
+    rec:{bestSeason:seasons.join('، ') || 'لكل الفصول', bestTime:(p.times_of_day || []).join('، ') || 'نهار ومساء', bestAge:'للجميع'},
+    similar:[], offers:[], image:'',
+    sourceUrl:p.url || 'https://www.scento.com/perfume-database',
+    description:p.description || ''
+  };
+}
 function tierOf(max){ return max < 70 ? 'اقتصادي' : max < 160 ? 'متوسط' : 'فاخر'; }
 function fixCustom(c){
   c.theme = c.theme || {primary:`hsl(${c.hue || 40} 40% 20%)`, accent:'#d4a95a'};
@@ -1257,6 +1286,7 @@ function conv(usd, code){
 function fmt(v){ return v >= 10 ? NF.format(v) : NF2.format(v); }
 function money(usd, code){ const c = curInfo(code || state.currency); return `${fmt(conv(usd, c[0]))} ${c[2]}`; }
 function priceRange(p, code){
+  if (!p.priceUsdMin && !p.priceUsdMax) return 'السعر غير متاح';
   const c = curInfo(code || state.currency);
   return `${fmt(conv(p.priceUsdMin, c[0]))} – ${fmt(conv(p.priceUsdMax, c[0]))} ${c[2]}`;
 }
@@ -1386,7 +1416,11 @@ function setImg(id, data){
   try{ localStorage.setItem('ra_imgs', JSON.stringify(state.imgs)); return true; }
   catch(e){ if (prev) state.imgs[id] = prev; else delete state.imgs[id]; return false; }
 }
-const srcBadge = p => p.source === 'community' ? '<span class="comm">تقييم مجتمع</span>' : '<span class="demo">بيانات تجريبية</span>';
+const srcBadge = p => p.source === 'community'
+  ? '<span class="comm">تقييم مجتمع</span>'
+  : p.source === 'open'
+    ? '<span class="comm">مكتبة مفتوحة · Scento · CC BY 4.0</span>'
+    : '<span class="demo">بيانات تجريبية</span>';
 
 /* ============ الفلترة والرسم ============ */
 function matches(p){
@@ -1499,6 +1533,7 @@ function openDetail(id){
     </div>
     <div class="sec">توصية سريعة</div>
     <div class="rec"><div><b>الفصل</b>${esc(p.rec.bestSeason)}</div><div><b>الوقت</b>${esc(p.rec.bestTime)}</div><div><b>العمر</b>${esc(p.rec.bestAge)}</div></div>
+    ${p.sourceUrl ? `<div class="sec">المصدر المفتوح</div><p><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold2)">عرض بيانات العطر في Scento</a></p>` : ''}
     <div class="sec">بدائل مقترحة / عطور مشابهة</div>
     <div class="sim">${sims.length ? sims.map(s => `<button class="btn sm" type="button" data-open="${esc(s.id)}">${esc(s.name)} · ${esc(s.brand)}</button>`).join('') : '<span style="color:var(--muted)">لا توجد اقتراحات بعد.</span>'}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
@@ -1737,7 +1772,23 @@ function renderQuizResult(){
 }
 
 /* ============ البدء ============ */
-bind(); hero(); buildQuiz(); fillCmpSelects(); render(); loadRates(false);
+async function loadScentoLibrary(){
+  try{
+    const r = await fetch('data/scento-perfumes.json', {cache:'no-store'});
+    if (!r.ok) throw new Error('تعذّر تحميل مكتبة العطور');
+    const rows = await r.json();
+    const existing = new Set(BASE.map(p => p.id));
+    const openRows = rows.map(normalizeScento).filter(p => !existing.has(p.id));
+    BASE = BASE.concat(openRows);
+  }catch(e){
+    console.warn(e);
+  }
+  hero();
+  buildQuiz();
+  fillCmpSelects();
+  render();
+}
+bind(); hero(); buildQuiz(); fillCmpSelects(); render(); loadScentoLibrary(); loadRates(false);
 </script>
 <style id="luxury-polish">
 :root{
