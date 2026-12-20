@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دليل العطور العربي</title>
-<meta name="claude:search" content="موقع عربي من اليمين إلى اليسار لدليل العطور ومقارنتها. صفحة رئيسية وقسم كتالوج مع بحث وفلاتر حسب الفصل والمناسبة والاتجاه العطري والعمر والسعر، وأسعار بعملات الدول العربية، ومقارنة عطرين، ومفضلة، ونافذة تفاصيل بهرم المكونات. تصميم داكن دافئ بلمسات ذهبية. يشبه موقع كتالوج عطور.">
+<title>نفحات | اكتشف عطرك</title>
+<meta name="description" content="منصة عربية تساعدك على اكتشاف العطور ومقارنتها واختيار ما يناسب شخصيتك ومناسباتك وميزانيتك.">
+<meta name="claude:search" content="منصة عربية باسم نفحات لاكتشاف العطور ومقارنتها واختيار العطر المناسب. تشمل البحث والفلاتر حسب الفصل والمناسبة والاتجاه العطري والعمر والسعر، والأسعار بعملات الدول العربية، والمفضلة والمقارنات وهرم المكونات. تصميم داكن دافئ بلمسات ذهبية.">
+<meta property="og:title" content="نفحات | اكتشف عطرك">
+<meta property="og:description" content="اكتشف العطور التي تناسب شخصيتك ومناسباتك وميزانيتك.">
 <meta name="theme-color" content="#14100c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,9 +70,9 @@ header.site{position:sticky;top:0;z-index:30;background:rgba(20,16,12,.95);backd
 <header class="site">
   <div class="wrap">
     <nav class="nav" aria-label="التنقل الرئيسي">
-      <a class="brand" href="#top" aria-label="دليل العطور">
+      <a class="brand" href="#top" aria-label="نفحات">
         <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f0cf8a"/><stop offset="1" stop-color="#a8803a"/></linearGradient></defs><rect x="15" y="3" width="10" height="6" rx="2" fill="url(#lg)"/><rect x="17" y="9" width="6" height="4" fill="#a8803a"/><rect x="8" y="13" width="24" height="24" rx="7" fill="none" stroke="url(#lg)" stroke-width="2.5"/><path d="M13 27c4-5 10 3 14-2v8H13z" fill="url(#lg)" opacity=".7"/></svg>
-        <b>دليل العطور</b>
+        <b>نفحات</b>
       </a>
       <div class="links">
         <a href="#top">الرئيسية</a><a href="#catalog">العطور</a><a href="#quiz">حلّل شخصيتك</a><a href="#compare">المقارنة</a><a href="#favorites">المفضلة</a><a href="#about">عن الموقع</a>
@@ -278,7 +281,7 @@ footer.site a{text-decoration:none}
   </div>
 </section>
 </main>
-<footer class="site"><div class="wrap in"><span>دليل العطور العربي · بيانات تجريبية تقريبية، آخر تحديث للبيانات: <span id="dataDate"></span></span><a href="#top">العودة للأعلى ↑</a></div></footer>
+<footer class="site"><div class="wrap in"><span>نفحات · بيانات تجريبية تقريبية، آخر تحديث للبيانات: <span id="dataDate"></span></span><a href="#top">العودة للأعلى ↑</a></div></footer>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 12px}
@@ -1730,7 +1733,7 @@ function renderQuizResult(){
       <div class="price2">${priceRange(p)}</div>
       <div class="acts"><button class="btn sm gold" type="button" data-open="${esc(p.id)}">التفاصيل</button><button class="btn sm" type="button" data-cmp="${esc(p.id)}">قارن</button><button class="btn sm" type="button" data-fav="${esc(p.id)}">${state.favs.includes(p.id) ? '♥' : '♡'} مفضلة</button></div>
     </div></article>`; }).join('') : '<div class="empty"><h3>لا توجد نتيجة مطابقة</h3><div>جرّب ميزانية أعلى أو اختر «لا يهم» في الفئة.</div></div>'}</div>
-  <p style="color:var(--muted);font-size:.82rem">نسبة التوافق تقديرية، وتعتمد على بيانات الدليل التجريبية.</p>`;
+  <p style="color:var(--muted);font-size:.82rem">نسبة التوافق تقديرية، وتعتمد على بيانات نفحات التجريبية.</p>`;
 }
 
 /* ============ البدء ============ */
@@ -2014,7 +2017,7 @@ footer.site{background:rgba(17,13,9,.72)}
     if (!document.querySelector('.hero .hero-kicker')) {
       const kicker = document.createElement('div');
       kicker.className = 'hero-kicker';
-      kicker.textContent = 'دليل عطور مختار بعناية';
+      kicker.textContent = 'اكتشف عطرك المختار بعناية';
       heroSection.querySelector('h1')?.before(kicker);
     }
   }
