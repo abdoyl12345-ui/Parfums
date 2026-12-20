@@ -16,20 +16,12 @@
 
 يمكن للمالك المصرح له إرسال صورة عطر لتُرفع تلقائيًا إلى مستودع GitHub وتُضاف إلى `data/curated-perfumes.json`.
 
-1. أنشئ بوتًا عبر `@BotFather`.
-2. أنشئ GitHub Fine-grained token بصلاحية `Contents: Read and write` لهذا المستودع فقط.
-3. انسخ `bot/.env.example` إلى `bot/.env` واملأ القيم.
-4. شغّل البوت بواحد من الأوامر التالية:
+لتشغيله مجانًا عبر GitHub Actions، أضف أسرار المستودع من **Settings → Secrets and variables → Actions → New repository secret**:
 
-```bash
-node bot/server.js
-```
+- `TELEGRAM_BOT_TOKEN`: توكن البوت من `@BotFather`.
+- `TELEGRAM_ALLOWED_USER_IDS`: رقم حساب تيليجرام المسموح له، من `@userinfobot`.
 
-أو مع ملف البيئة:
-
-```bash
-set -a && . bot/.env && set +a && npm run bot
-```
+لا حاجة لإنشاء GitHub token؛ سير العمل يستخدم رمز GitHub مؤقتًا ومحدود الصلاحيات. بعد إضافة الأسرار، افتح **Actions → Telegram perfume image bot → Run workflow** لتشغيله فورًا. كما يحاول GitHub تشغيله تلقائيًا كل ست ساعات. قد يتوقف لعدة دقائق بين الجلسات لأن GitHub Actions ليس استضافة دائمة.
 
 لإضافة صورة، أرسل للصورة تعليقًا بهذا الشكل:
 
