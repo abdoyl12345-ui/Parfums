@@ -1203,13 +1203,14 @@ const tr = (m, k) => (m[k] || k);
 function normalize(p){
   return {
     id:p.id, name:p.name, brand:p.brand, gender:tr(MAP.gender, p.gender),
+    category:p.category || '', darijaSummary:p.darijaSummary || '',
     family:[tr(MAP.vibe, p.vibe)], seasons:p.seasons.map(s => tr(MAP.season, s)),
     occasions:p.occasions.map(o => tr(MAP.occ, o)), ages:[tr(MAP.age, p.ageGroup)], tier:tr(MAP.tier, p.priceTier),
     priceUsdMin:p.priceUsdMin, priceUsdMax:p.priceUsdMax, score:p.qualityScore,
     longevity:p.performance.longevity, sillage:p.performance.sillage, value:p.performance.valueForMoney,
     source:p.ratingType === 'community' ? 'community' : 'demo', updated:RAW.meta.lastUpdatedApprox,
     theme:p.svgTheme || {primary:'#2b2118', accent:'#d4a95a'},
-    top:p.notes.top, heart:p.notes.heart, base:p.notes.base, rec:p.recommendation,
+    notes:p.notes, rec:p.recommendation,
     similar:p.alternatives || [], offers:p.offers || [], image:p.image || ''
   };
 }
@@ -1223,16 +1224,16 @@ function normalizeScento(p){
   else if (/citrus|citrusy|fresh|green|sunlit|mineral|orchard|salt/.test(text)) family = 'fresh';
   const seasons = (p.seasons || []).map(s => tr(MAP.season, s)).filter(Boolean);
   const occasions = (p.times_of_day || []).map(t => t === 'day' ? 'يومي' : t === 'night' || t === 'evening' ? 'سهرات' : '').filter(Boolean);
-  const firstNotes = p.top_notes && p.top_notes.length ? p.top_notes : (p.notes || []).slice(0, 3);
   return {
     id:'scento-' + p.id, name:p.name, brand:p.house, gender:'يونيسكس',
+    category:'', darijaSummary:'',
     family:[tr(MAP.vibe, family)], seasons:seasons.length ? seasons : ['كل الفصول'],
     occasions:[...new Set(occasions.length ? occasions : ['يومي'])], ages:['للجميع'],
     tier:'متوسط', priceUsdMin:0, priceUsdMax:0, score:0,
     longevity:0, sillage:0, value:0, source:'open',
     updated:RAW.meta.lastUpdatedApprox,
     theme:{primary:'#2b2118', accent:'#d4a95a'},
-    top:firstNotes, heart:p.heart_notes || [], base:p.base_notes || [],
+    notes:{top:p.top_notes || [], heart:p.heart_notes || [], base:p.base_notes || []},
     rec:{bestSeason:seasons.join('، ') || 'لكل الفصول', bestTime:(p.times_of_day || []).join('، ') || 'نهار ومساء', bestAge:'للجميع'},
     similar:[], offers:[], image:'',
     sourceUrl:p.url || 'https://www.scento.com/perfume-database',
@@ -1240,22 +1241,24 @@ function normalizeScento(p){
   };
 }
 function normalizeCurated(p){
-  const text = `${p.name} ${p.description}`.toLowerCase();
+  const text = `${p.name} ${Object.values(p.notes || {}).flat().join(' ')}`.toLowerCase();
   let family = 'gourmand';
   if (/sauvage|eros|club de nuit|bleu|aqua|fresh|فريش|نقي/.test(text)) family = 'fresh';
   else if (/terre|wood|خشبي|spicebomb|extreme|le male|code/.test(text)) family = 'oriental';
   else if (/dior|blooming|libre|paradoxe|belle|good girl|زهري|romanti/.test(text)) family = 'floral';
   else if (/yara|khamrah|asad|9pm|حلو|فانيليا|قرفة|قهوة/.test(text)) family = 'gourmand';
-  const isWomen = p.category.startsWith('عيالات');
-  const isAffordable = p.category.includes('رخاس');
-  const isNight = /ليل|سهر|برد|شتاء|قوي|كثيف/.test(p.description);
-  const isFresh = /صيف|فريش|منعش|نهار/.test(p.description);
+  const isWomen = /نسائي|عيالات/.test(p.category);
+  const isAffordable = /اقتصادي|رخاس|budget/i.test(p.category);
+  const isNight = /قرفة|تبغ|قهوة|عسل|كراميل|كاكاو|جوزة الطيب/.test(text);
+  const isFresh = /برغموت|ليمون|جريب|نعناع|يوسفي|تفاح أخضر/.test(text);
   const seasons = isNight ? ['شتاء','خريف'] : isFresh ? ['صيف','ربيع'] : ['كل الفصول'];
   return {
     id:p.id,
     name:p.name,
     brand:p.brand,
     gender:isWomen ? 'نسائي' : 'رجالي',
+    category:p.category || '',
+    darijaSummary:p.darijaSummary || '',
     family:[tr(MAP.vibe, family)],
     seasons,
     occasions:isNight ? ['سهرات','رسمي'] : ['يومي','عمل','سهرات'],
@@ -1274,9 +1277,11 @@ function normalizeCurated(p){
       : isAffordable
         ? {primary:'#3d2d18',accent:'#c9a45a'}
         : {primary:'#241e18',accent:'#d4a95a'},
-    top:[p.description],
-    heart:[p.category],
-    base:['مزيج فاخر'],
+    notes:{
+      top:Array.isArray(p.notes?.top) ? p.notes.top : [],
+      heart:Array.isArray(p.notes?.heart) ? p.notes.heart : [],
+      base:Array.isArray(p.notes?.base) ? p.notes.base : []
+    },
     rec:{
       bestSeason:seasons.join('، '),
       bestTime:isNight ? 'مساء وسهرات' : 'نهار ومساء',
@@ -1295,13 +1300,20 @@ function fixCustom(c){
   c.tier = c.tier || tierOf(c.priceUsdMax);
   c.rec = c.rec || {bestSeason:c.seasons.join('، '), bestTime:c.time || c.occasions.join('، '), bestAge:c.ages.join('، ')};
   c.offers = c.offers || []; c.similar = c.similar || []; c.image = c.image || '';
-  c.top = c.top || []; c.heart = c.heart || []; c.base = c.base || [];
+  c.notes = c.notes || {top:c.top || [], heart:c.heart || [], base:c.base || []};
+  for (const k of ['top','heart','base']) c.notes[k] = Array.isArray(c.notes[k]) ? c.notes[k] : [];
+  c.category = c.category || '';
+  c.darijaSummary = c.darijaSummary || '';
   return c;
 }
 
 /* ============ أدوات مساعدة ============ */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const noteText = (notes, key) => {
+  const values = Array.isArray(notes?.[key]) ? notes[key].filter(n => typeof n === 'string' && n.trim()) : [];
+  return values.length ? values.join('، ') : 'غير متوفر';
+};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -1505,7 +1517,7 @@ function cardHtml(p){
     </div>
     <div class="body">
       <h3>${esc(p.name)}</h3>
-      <div class="brand2">${esc(p.brand)} · ${esc(p.gender)}</div>
+      <div class="brand2">${esc(p.brand)} · ${esc(p.category || p.gender)}</div>
       <div class="tags">${p.family.map(x => `<span class="tag gold">${esc(x)}</span>`).join('')}<span class="tag">${esc(p.tier)}</span></div>
       <div class="price2">${priceRange(p)}<small>تقريبي · تحديث ${esc(p.updated)}</small></div>
       <div class="score"><span>الجودة</span><div class="tr"><i style="width:${p.score * 10}%"></i></div><b>${NF1.format(p.score)}/10</b></div>
@@ -1561,7 +1573,7 @@ function renderCompare(){
     ${row('الفصول', esc(a.seasons.join('، ')), esc(b.seasons.join('، ')))}
     ${row('المناسبات', esc(a.occasions.join('، ')), esc(b.occasions.join('، ')))}
     ${row('الفئة العمرية', esc(a.ages.join('، ')), esc(b.ages.join('، ')))}
-    ${row('القاعدة', esc(a.base.join('، ')), esc(b.base.join('، ')))}
+    ${row('القاعدة', esc(noteText(a.notes, 'base')), esc(noteText(b.notes, 'base')))}
   </tbody></table>`;
 }
 function addToCompare(id, jump){
@@ -1582,19 +1594,21 @@ function openDetail(id){
   $('detail').innerHTML = `
     <button class="btn x" type="button" id="dClose" aria-label="إغلاق">✕</button>
     <div class="mhead">${art(p)}<div>
-      <h2>${esc(p.name)}</h2><div style="color:var(--muted)">${esc(p.brand)} · ${esc(p.gender)} · ${esc(p.tier)}</div>
+      <h2>${esc(p.name)}</h2><div style="color:var(--muted)">${esc(p.brand)} · ${esc(p.category || p.gender)} · ${esc(p.tier)}</div>
       <div class="score" style="margin-top:6px"><span>الجودة</span><div class="tr" style="min-width:80px"><i style="width:${p.score * 10}%"></i></div><b>${NF1.format(p.score)}/10</b></div>
       <div class="src" style="margin-top:6px">${srcBadge(p)}</div></div></div>
     <div class="price2">${priceRange(p)}<small>تقريبي · تحديث ${esc(p.updated)}</small></div>
     <div class="bars">${bar('الثبات', p.longevity)}${bar('الفوحان', p.sillage)}${bar('القيمة مقابل السعر', p.value)}</div>
     <div class="sec">هرم العطر</div>
     <div class="pyr">
-      <div><b>المكونات العليا</b>${esc(p.top.join('، ') || '—')}</div>
-      <div><b>مكونات القلب</b>${esc(p.heart.join('، ') || '—')}</div>
-      <div><b>مكونات القاعدة</b>${esc(p.base.join('، ') || '—')}</div>
+      <div><b>المكونات العليا</b>${esc(noteText(p.notes, 'top'))}</div>
+      <div><b>مكونات القلب</b>${esc(noteText(p.notes, 'heart'))}</div>
+      <div><b>مكونات القاعدة</b>${esc(noteText(p.notes, 'base'))}</div>
     </div>
     <div class="sec">توصية سريعة</div>
     <div class="rec"><div><b>الفصل</b>${esc(p.rec.bestSeason)}</div><div><b>الوقت</b>${esc(p.rec.bestTime)}</div><div><b>العمر</b>${esc(p.rec.bestAge)}</div></div>
+    <div class="sec">تعليق بالدارجة للمقارنة</div>
+    <p style="color:var(--muted);margin:0">${esc(p.darijaSummary || 'غير متوفر')}</p>
     ${p.sourceUrl ? `<div class="sec">المصدر المفتوح</div><p><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold2)">عرض بيانات العطر في Scento</a></p>` : ''}
     <div class="sec">بدائل مقترحة / عطور مشابهة</div>
     <div class="sim">${sims.length ? sims.map(s => `<button class="btn sm" type="button" data-open="${esc(s.id)}">${esc(s.name)} · ${esc(s.brand)}</button>`).join('') : '<span style="color:var(--muted)">لا توجد اقتراحات بعد.</span>'}</div>
@@ -1696,7 +1710,7 @@ async function onAdd(e){
     score:clamp($('aScore').value, 1, 10, 8), longevity:clamp($('aLon').value, 1, 100, 70), sillage:clamp($('aSil').value, 1, 100, 70), value:clamp($('aVal').value, 1, 100, 70),
     source:$('aSource').value, updated:new Date().toISOString().slice(0, 10),
     theme:{primary:`hsl(${Math.floor(Math.random() * 360)} 40% 22%)`, accent:'#d4a95a'},
-    top:split($('aTop').value), heart:split($('aHeart').value), base:split($('aBase').value),
+    notes:{top:split($('aTop').value), heart:split($('aHeart').value), base:split($('aBase').value)},
     image:safeImageUrl($('aImageUrl').value)
   });
   const file = $('aImg').files[0];
